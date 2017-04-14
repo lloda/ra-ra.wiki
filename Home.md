@@ -20,7 +20,6 @@ Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. -->
 <link href="#Top" rel="start" title="Top">
 <link href="#Sources" rel="index" title="Sources">
 <link href="dir.html#Top" rel="up" title="(dir)">
-<style type="text/css">
 <!--
 a.summary-letter {text-decoration: none}
 blockquote.indentedblock {margin-right: 0em}
@@ -46,7 +45,6 @@ span.roman {font-family: initial; font-weight: normal}
 span.sansserif {font-family: sans-serif; font-weight: normal}
 ul.no-bullet {list-style: none}
 -->
-</style>
 
 
 </head>

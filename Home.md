@@ -1,7 +1,7 @@
 <html>
-<!-- ra-ra (version 0.1, updated 2016 September 29)
+<!-- ra:: (version 0.3, updated 2017 April 11)
 
-(c) Daniel Llorens 2016
+(c) Daniel Llorens 2016-2017
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -9,15 +9,16 @@ any later version published by the Free Software Foundation; with no
 Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. -->
 <!-- Created by GNU Texinfo 6.3, http://www.gnu.org/software/texinfo/ -->
 <head>
-<title>ra-ra: An array library for C++1z</title>
+<title>ra:: —An array library for C++1z</title>
 
-<meta name="description" content="ra-ra: An array library for C++1z">
-<meta name="keywords" content="ra-ra: An array library for C++1z">
+<meta name="description" content="ra:: —An array library for C++1z">
+<meta name="keywords" content="ra:: —An array library for C++1z">
 <meta name="resource-type" content="document">
 <meta name="distribution" content="global">
 <meta name="Generator" content="makeinfo">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <link href="#Top" rel="start" title="Top">
+<link href="#Sources" rel="index" title="Sources">
 <link href="dir.html#Top" rel="up" title="(dir)">
 <style type="text/css">
 <!--
@@ -51,7 +52,7 @@ ul.no-bullet {list-style: none}
 </head>
 
 <body lang="en">
-<h1 class="settitle" align="center">ra-ra: An array library for C++1z</h1>
+<h1 class="settitle" align="center"><code>ra::</code> —An array library for C++1z</h1>
 
 
 
@@ -60,14 +61,14 @@ ul.no-bullet {list-style: none}
 <a name="Top"></a>
 <div class="header">
 <p>
-Next: <a href="#Overview" accesskey="n" rel="next">Overview</a>, Up: <a href="dir.html#Top" accesskey="u" rel="up">(dir)</a> &nbsp; </p>
+Next: <a href="#Overview" accesskey="n" rel="next">Overview</a>, Up: <a href="dir.html#Top" accesskey="u" rel="up">(dir)</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
-<a name="ra_002dra"></a>
-<h1 class="top">ra-ra</h1>
+<a name="ra_003a_003a"></a>
+<h1 class="top"><code>ra::</code></h1>
 
-<p>ra-ra (version 0.1, updated 2016 September 29)
+<p><code>ra::</code> (version 0.3, updated 2017 April 11)
 </p>
-<p>(c) Daniel Llorens 2016
+<p>(c) Daniel Llorens 2016&ndash;2017
 </p>
 <div class="smalldisplay">
 <pre class="smalldisplay">Permission is granted to copy, distribute and/or modify this document
@@ -77,18 +78,22 @@ Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
 </pre></div>
 
 
-<p>ra-ra is a general purpose multidimensional array and expression template library for C++14/C++17. Please remember that this manual is a work in progress. There are many errors and whole sections yet to be written.
+<p><code>ra::</code> is a general purpose multidimensional array and expression template library for C++14/C++17. Please keep in mind that this manual is a work in progress. There are many errors and whole sections unwritten.
 </p>
 <table class="menu" border="0" cellspacing="0">
 <tr><td align="left" valign="top">&bull; <a href="#Overview" accesskey="1">Overview</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Array programming and C++.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Usage" accesskey="2">Usage</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Everything you can do with ra-ra.
+<tr><td align="left" valign="top">&bull; <a href="#Usage" accesskey="2">Usage</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Everything you can do with <code>ra::</code>.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Reference" accesskey="3">Reference</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Systematic list of types and functions.
+<tr><td align="left" valign="top">&bull; <a href="#Hazards" accesskey="3">Hazards</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">User beware.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Hazards" accesskey="4">Hazards</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">User beware.
+<tr><td align="left" valign="top">&bull; <a href="#Internals" accesskey="4">Internals</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">For all the world to see.
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#The-future" accesskey="5">The future</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Could be even better.
+</td></tr>
+<tr><td align="left" valign="top">&bull; <a href="#Reference" accesskey="6">Reference</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Systematic list of types and functions.
+</td></tr>
+<tr><td align="left" valign="top">&bull; <a href="#Sources" accesskey="7">Sources</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">It&rsquo;s been done before.
 </td></tr>
 </table>
 
@@ -98,7 +103,7 @@ Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
 <a name="Overview"></a>
 <div class="header">
 <p>
-Next: <a href="#Usage" accesskey="n" rel="next">Usage</a>, Previous: <a href="#Top" accesskey="p" rel="prev">Top</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; </p>
+Next: <a href="#Usage" accesskey="n" rel="next">Usage</a>, Previous: <a href="#Top" accesskey="p" rel="prev">Top</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Overview-1"></a>
 <h2 class="chapter">1 Overview</h2>
@@ -122,7 +127,8 @@ Next: <a href="#Usage" accesskey="n" rel="next">Usage</a>, Previous: <a href="#T
 </p>
 <p>However, if array operations are implemented naively, a piece of code such as <code>A=B+C</code> may result in the creation of a temporary to hold <code>B+C</code> which is then assigned to <code>A</code>. Needless to say this is very wasteful if the arrays involved are large.
 </p>
-<p>Fortunately the problem is almost as old as aggregate data types, and other programming languages have addressed it with optimizations such as &lsquo;loop fusion&rsquo; REF, &lsquo;drag along&rsquo; REF, or &lsquo;deforestation&rsquo; REF. In the C++ context the technique of &lsquo;expression templates&rsquo; was pioneered in the late 90s by libraries such as Blitz++ REF. It works by making <code>B+C</code> into an &lsquo;expression object&rsquo; which holds references to its arguments and executes the sum only when its elements are looked up. The compiler removes the temporary expression objects during optimization, so that <code>A=B+C</code> results (in principle) in the same generated code as the complicated loop nest above.
+<a name="index-Blitz_002b_002b"></a>
+<p>Fortunately the problem is almost as old as aggregate data types, and other programming languages have addressed it with optimizations such as &lsquo;loop fusion&rsquo; REF, &lsquo;drag along&rsquo; REF, or &lsquo;deforestation&rsquo; REF. In the C++ context the technique of &lsquo;expression templates&rsquo; was pioneered in the late 90s by libraries such as Blitz++ REF. It works by making <code>B+C</code> into an &lsquo;expression object&rsquo; which holds references to its arguments and performs the sum only when its elements are looked up. The compiler removes the temporary expression objects during optimization, so that <code>A=B+C</code> results (in principle) in the same generated code as the complicated loop nest above.
 </p>
 <table class="menu" border="0" cellspacing="0">
 <tr><td align="left" valign="top">&bull; <a href="#Rank-polymorphism" accesskey="1">Rank polymorphism</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">What makes arrays special.
@@ -131,7 +137,7 @@ Next: <a href="#Usage" accesskey="n" rel="next">Usage</a>, Previous: <a href="#T
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#Why-C_002b_002b" accesskey="3">Why C++</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">High level, low level.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Guidelines" accesskey="4">Guidelines</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">How ra-ra tries to do things.
+<tr><td align="left" valign="top">&bull; <a href="#Guidelines" accesskey="4">Guidelines</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">How <code>ra::</code> tries to do things.
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#Other-libraries" accesskey="5">Other libraries</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Inspiration and desperation.
 </td></tr>
@@ -141,14 +147,16 @@ Next: <a href="#Usage" accesskey="n" rel="next">Usage</a>, Previous: <a href="#T
 <a name="Rank-polymorphism"></a>
 <div class="header">
 <p>
-Next: <a href="#Drag-along-and-beating" accesskey="n" rel="next">Drag along and beating</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; </p>
+Next: <a href="#Drag-along-and-beating" accesskey="n" rel="next">Drag along and beating</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Rank-polymorphism-1"></a>
 <h3 class="section">1.1 Rank polymorphism</h3>
 
 <p><em>Rank polymorphism</em> is the ability to treat an array of rank <em>r</em> as an array of lower rank where the elements are themselves arrays.
 </p>
-<p>For example, think of a matrix A, a 2-array with sizes (n₀, n₁) where the elements A(i₀, i₁) are numbers. If we consider the subarrays (rows) A(0, ...), A(1, ...), ..., A(n₀-1, ...) as individual elements, then we have a new view of A as a 1-array of size n₀ with those rows as elements. We say that the rows A(i₀)≡A(i₀, ...) are the 1-<em>cells</em> of A, and the numbers A(i₀, i₁) are 0-cells of A. For an array of arbitrary rank <em>r</em> the (<em>r</em>-1)-cells of A are called its <em>items</em>.
+<a name="index-cell"></a>
+<a name="index-frame"></a>
+<p>For example, think of a matrix A, a 2-array with sizes (n₀, n₁) where the elements A(i₀, i₁) are numbers. If we consider the subarrays (rows) A(0, ...), A(1, ...), ..., A(n₀-1, ...) as individual elements, then we have a new view of A as a 1-array of size n₀ with those rows as elements. We say that the rows A(i₀)≡A(i₀, ...) are the 1-<em>cells</em> of A, and the numbers A(i₀, i₁) are 0-cells of A. For an array of arbitrary rank <em>r</em> the (<em>r</em>-1)-cells of A are called its <em>items</em>. The prefix of the shape (n₀, n₁, ... nₙ₋₁₋ₖ) that is not taken up by the k-cell is called the k-<em>frame</em>.
 </p>
 <p>An obvious way to store an array in linearly addressed memory is to place its items one after another. So we would store a 3-array as
 </p>
@@ -168,36 +176,38 @@ Next: <a href="#Drag-along-and-beating" accesskey="n" rel="next">Drag along and 
 <p>A: [[A(0, 0): [A(0, 0, 0), A(0, 0, 1) ...], A(0, 1): [A(0, 1, 0), A(0, 1, 1) ...]], ...]
 </p></blockquote>
 
-<p>This way to lay out an array in memory is called <em>row-major order</em> or <em>C-order</em>, since it&rsquo;s the default order for arrays in C (see <a href="#Other-libraries">Other libraries</a>). A row-major array A with sizes (n₀, n₁, ... nᵣ₋₁) can be looked up like this:
+<a name="index-order_002c-row_002dmajor"></a>
+<p>This way to lay out an array in memory is called <em>row-major order</em> or <em>C-order</em>, since it&rsquo;s the default order for built-in arrays in C (see <a href="#Other-libraries">Other libraries</a>). A row-major array A with sizes (n₀, n₁, ... nᵣ₋₁) can be looked up like this:
 </p>
 <blockquote>
 <p>A(i₀, i₁, ...) = (storage-of-A) [(((i₀n₁ + i₁)n₂ + i₂)n₃ + ...)+iᵣ₋₁] = (storage-of-A) [o + s₀i₀ + s₁i₁ +  ...]
 </p></blockquote>
 
-<p>where the numbers (s₀, s₁, ...) are called the <em>strides</em> or the <em>dope vector</em> REF. Note that the &lsquo;linear&rsquo; or &lsquo;raveled&rsquo; address [o + s₀i₀ + s₁i₁ +  ...] is an affine function of (i₀, i₁, ...). Therefore if we represent an array as a tuple
+<p>where the numbers (s₀, s₁, ...) are called the <em>strides</em> or the <em>dope vector</em> REF. Note that the &lsquo;linear&rsquo; or &lsquo;raveled&rsquo; address [o + s₀i₀ + s₁i₁ +  ...] is an affine function of (i₀, i₁, ...). If we represent an array as a tuple
 </p>
 <blockquote>
 <p>A ≡ ((storage-of-A), o, (s₀, s₁, ...))
 </p></blockquote>
 
-<p>then any affine transformation of the indices can be achieved simply by modifying the numbers (o, (s₀, s₁, ...)), with no need to touch the storage. This includes very common operations such as: transposing axes, reversing the order along an axis, most cases of slicing, and some important cases of reshaping or tiling the array.
+<p>then any affine transformation of the indices can be achieved simply by modifying the numbers (o, (s₀, s₁, ...)), with no need to touch the storage. This includes very common operations such as: <a href="#x_002dtranspose">transposing</a> axes, <a href="#x_002dreverse">reversing</a> the order along an axis, most cases of <a href="#Slicing">slicing</a>, and sometimes even reshaping or tiling the array.
 </p>
-<p>A trivial example is the i₀-th item of A:
+<p>A basic example is obtaining the i₀-th item of A:
 </p>
 <blockquote>
 <p>A(i₀) ≡ ((storage-of-A), o+s₀i₀, (s₁, ...))
 </p></blockquote>
 
-<p>Note that we can iterate over these items by simply bumping the pointer o+s₀i₀. This means that iterating over (k&gt;0)-cells doesn&rsquo;t cost any  more than iterating over 0-cells.
+<p>Note that we can iterate over these items by simply bumping the pointer o+s₀i₀. This means that iterating over (k&gt;0)-cells doesn&rsquo;t cost any  more than iterating over 0-cells (see <a href="#Cell-iteration">Cell iteration</a>).
 </p>
 <hr>
 <a name="Drag-along-and-beating"></a>
 <div class="header">
 <p>
-Next: <a href="#Why-C_002b_002b" accesskey="n" rel="next">Why C++</a>, Previous: <a href="#Rank-polymorphism" accesskey="p" rel="prev">Rank polymorphism</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; </p>
+Next: <a href="#Why-C_002b_002b" accesskey="n" rel="next">Why C++</a>, Previous: <a href="#Rank-polymorphism" accesskey="p" rel="prev">Rank polymorphism</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Drag-along-and-beating-1"></a>
 <h3 class="section">1.2 Drag along and beating</h3>
+
 
 
 
@@ -206,7 +216,7 @@ Next: <a href="#Why-C_002b_002b" accesskey="n" rel="next">Why C++</a>, Previous:
 <a name="Why-C_002b_002b"></a>
 <div class="header">
 <p>
-Next: <a href="#Guidelines" accesskey="n" rel="next">Guidelines</a>, Previous: <a href="#Drag-along-and-beating" accesskey="p" rel="prev">Drag along and beating</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; </p>
+Next: <a href="#Guidelines" accesskey="n" rel="next">Guidelines</a>, Previous: <a href="#Drag-along-and-beating" accesskey="p" rel="prev">Drag along and beating</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Why-C_002b_002b-1"></a>
 <h3 class="section">1.3 Why C++</h3>
@@ -215,6 +225,8 @@ Next: <a href="#Guidelines" accesskey="n" rel="next">Guidelines</a>, Previous: <
 </p>
 <p>However, C++ is unique in that it supports the low level control that is necessary for interoperation with external libraries and languages, but still has the abstraction power to create the features we want even though the language has no native support for most of them.
 </p>
+<a name="index-APL"></a>
+<a name="index-J"></a>
 <p>The classic array languages, APL and J, have their support for arrays baked in. The same is true for other languages with array facilities such as Fortran or Octave/Matlab. Array libraries for general purpose languages usually depend heavily on C extensions. In Numpy&rsquo;s case this is both for reasons of flexibility (e.g. to obtain predictable memory layout and machine types) and of performance.
 </p>
 <p>On the other extreme, an array library for C would be hampered by the limited means of abstraction in the language (no polymorphism, no metaprogramming, etc.) so that the natural choice of C programmers is to resort to code generators, which eventually turn into new languages.
@@ -225,28 +237,28 @@ Next: <a href="#Guidelines" accesskey="n" rel="next">Guidelines</a>, Previous: <
 <a name="Guidelines"></a>
 <div class="header">
 <p>
-Next: <a href="#Other-libraries" accesskey="n" rel="next">Other libraries</a>, Previous: <a href="#Why-C_002b_002b" accesskey="p" rel="prev">Why C++</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; </p>
+Next: <a href="#Other-libraries" accesskey="n" rel="next">Other libraries</a>, Previous: <a href="#Why-C_002b_002b" accesskey="p" rel="prev">Why C++</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Guidelines-1"></a>
 <h3 class="section">1.4 Guidelines</h3>
 
-<p>ra-ra attempts to be general, consistent, and transparent.
+<p><code>ra::</code> attempts to be general, consistent, and transparent.
 </p>
-<p>Generality is achieved by removing arbitrary restrictions and by adopting the rank extension mechanism of J. ra-ra supports array operations with an arbitrary number of arguments. Any of the arguments in an array expression can be read from or written to. Arrays or array expressions can be of any rank. Slicing operations work for subscripts of any rank, as in APL. You can freely use your own types as array elements.
+<p>Generality is achieved by removing arbitrary restrictions and by adopting the rank extension mechanism of J. <code>ra::</code> supports array operations with an arbitrary number of arguments. Any of the arguments in an array expression can be read from or written to. Arrays or array expressions can be of any rank. Slicing operations work for subscripts of any rank, as in APL. You can use your own types as array elements.
 </p>
-<p>Consistency is achieved by having a clear set of concepts and having the realizations of those concepts adhere to the concept as closely as possible. ra-ra offers a few different types of views and containers, but it should be possible to use them interchangeably whenever the properties that justify their existence are not involved. When this isn&rsquo;t possible, it&rsquo;s a bug. For example, you can currently create a higher rank iterator on a <code>View</code> but not a <code>SmallView</code>; this is a bug.
+<p>Consistency is achieved by having a clear set of concepts and having the realizations of those concepts adhere to the concept as closely as possible. <code>ra::</code> offers a few different types of views and containers, but it should be possible to use them interchangeably whenever the properties that justify their existence are not involved. When this isn&rsquo;t possible, it&rsquo;s a bug. For example, you can currently create a higher rank iterator on a <code>View</code> but not a <code>SmallView</code>; this is a bug.
 </p>
 <p>Sometimes consistency requires a choice. For example, given array views A and B, <code>A=B</code> copies the contents of view B into view A. To change view A instead (to treat A as a pointer) would be the default meaning of A=B for C++ types, and result in better consistency with the rest of the language, but I have decided that having consistency between views and containers (which &lsquo;are&rsquo; their contents in a sense that views aren&rsquo;t) is more important.
 </p>
 <p>Transparency is achieved by avoiding opaque types. An array view consists of a pointer and a list of strides and I see no point in hiding that. Manipulating the strides directly is often useful. A container consists of storage and a view and that isn&rsquo;t hidden either. Some of the types have an obscure implementation but I consider that a defect. Ideally you should be able to rewrite expressions on the fly, or plug in your own traversal methods or storage handling.
 </p>
-<p>That isn&rsquo;t to mean that you need to be in command of a lot of internal detail to be able to use the library. I hope to have provided a high level interface to most operations and a reasonably sweet syntax. However, transparency is critical to achieve interoperation with external libraries and languages. When you need to, you&rsquo;ll be able to guarantee that your array is stored by compact columns or that the real parts are interleaved with the imaginary parts.
+<p>That isn&rsquo;t to mean that you need to be in command of a lot of internal detail to be able to use the library. I hope to have provided a high level interface to most operations and a reasonably sweet syntax. However, transparency is critical to achieve interoperation with external libraries and languages. When you need to, you&rsquo;ll be able to guarantee that an array is stored by compact columns or that the real parts are interleaved with the imaginary parts.
 </p>
 <hr>
 <a name="Other-libraries"></a>
 <div class="header">
 <p>
-Previous: <a href="#Guidelines" accesskey="p" rel="prev">Guidelines</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; </p>
+Previous: <a href="#Guidelines" accesskey="p" rel="prev">Guidelines</a>, Up: <a href="#Overview" accesskey="u" rel="up">Overview</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Other-array-libraries"></a>
 <h3 class="section">1.5 Other array libraries</h3>
@@ -257,9 +269,10 @@ Previous: <a href="#Guidelines" accesskey="p" rel="prev">Guidelines</a>, Up: <a 
 </p>
 <p>C++ offers multidimensional arrays as a legacy feature from C, e.g. <code>int a[3][4]</code>. These decay to pointers when you do nearly anything with them, don&rsquo;t know their own sizes or rank, and are generally too limited.
 </p>
-<p>The C++ standard library also offers a number of containers that can be used as 1-arrays, of which the most important are <code>&lt;array&gt;</code>, <code>&lt;vector&gt;</code> and <code>&lt;valarray&gt;</code>. Neither supports higher ranks out of the box, but <code>&lt;valarray&gt;</code> offers array operations for 1-arrays. ra-ra makes use of <code>&lt;array&gt;</code> and <code>&lt;vector&gt;</code> for storage and bootstrapping so we&rsquo;ll mention these containers from time to time.
+<p>The C++ standard library also offers a number of containers that can be used as 1-arrays, of which the most important are <code>&lt;array&gt;</code>, <code>&lt;vector&gt;</code> and <code>&lt;valarray&gt;</code>. Neither supports higher ranks out of the box, but <code>&lt;valarray&gt;</code> offers array operations for 1-arrays. <code>ra::</code> makes use of <code>&lt;array&gt;</code> and <code>&lt;vector&gt;</code> for storage and bootstrapping so we&rsquo;ll mention these containers from time to time.
 </p>
-<p>Blitz++ (REF) pioneered the use of expression templates in C++. It supported higher rank arrays, as high as it was practical in C++ at the time, but not dynamic rank. It also supported small arrays with compile time sizes, and convenience features such as Fortran-order constructors and arbitrary lower bounds for the array indices (both of which ra-ra doesn&rsquo;t support on purpose). Storage for large arrays was reference-counted, while in ra-ra that is optional but not the default. It placed a strong emphasis on performance, with array traversal methods such as blocking, space filling curves, etc. To date it remains, I believe, one of the most general array libraries for C++. However, the implementation had to fight the limitations of C++98 and it offered no general rank extension mechanism.
+<a name="index-Blitz_002b_002b-1"></a>
+<p>Blitz++ (REF) pioneered the use of expression templates in C++. It supported higher rank arrays, as high as it was practical in C++98, but not dynamic rank. It also supported small arrays with compile time sizes, and convenience features such as Fortran-order constructors and arbitrary lower bounds for the array indices (both of which <code>ra::</code> chooses not to support). Storage for large arrays was reference-counted, while in <code>ra::</code> that is optional but not the default. It placed a strong emphasis on performance, with array traversal methods such as blocking, space filling curves, etc. To date it remains, I believe, one of the most general array libraries for C++. However, the implementation had to fight the limitations of C++98, and it offered no general rank extension mechanism.
 </p>
 <p>TODO More libraries.
 </p>
@@ -269,23 +282,23 @@ Previous: <a href="#Guidelines" accesskey="p" rel="prev">Guidelines</a>, Up: <a 
 <a name="Usage"></a>
 <div class="header">
 <p>
-Next: <a href="#Reference" accesskey="n" rel="next">Reference</a>, Previous: <a href="#Overview" accesskey="p" rel="prev">Overview</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; </p>
+Next: <a href="#Hazards" accesskey="n" rel="next">Hazards</a>, Previous: <a href="#Overview" accesskey="p" rel="prev">Overview</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Usage-1"></a>
 <h2 class="chapter">2 Usage</h2>
 
-<p>This is an extended exposition of the features of ra-ra and is probably best read in order. For details on specific functions or types, please see <a href="#Reference">Reference</a>.
+<p>This is an extended exposition of the features of <code>ra::</code> and is probably best read in order. For details on specific functions or types, please see <a href="#Reference">Reference</a>.
 </p>
 <table class="menu" border="0" cellspacing="0">
-<tr><td align="left" valign="top">&bull; <a href="#Using-ra_002dra" accesskey="1">Using ra-ra</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">ra-ra is a header-only library.
+<tr><td align="left" valign="top">&bull; <a href="#Using-ra_003a_003a" accesskey="1">Using <code>ra::</code></a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top"><code>ra::</code> is a header-only library.
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#Containers-and-views" accesskey="2">Containers and views</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Data objects.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Array-operations" accesskey="3">Array operations</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Building and executing expressions.
+<tr><td align="left" valign="top">&bull; <a href="#Array-operations" accesskey="3">Array operations</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Building and traversing expressions.
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#Rank-extension" accesskey="4">Rank extension</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">How array operands are matched.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Subarray-iteration" accesskey="5">Subarray iteration</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">At any rank.
+<tr><td align="left" valign="top">&bull; <a href="#Cell-iteration" accesskey="5">Cell iteration</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">At any rank.
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#Slicing" accesskey="6">Slicing</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Subscripting is a special operation.
 </td></tr>
@@ -297,28 +310,28 @@ Next: <a href="#Reference" accesskey="n" rel="next">Reference</a>, Previous: <a 
 </td></tr>
 <tr><td align="left" valign="top">&bull; <a href="#Extension">Extension</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Using your own types and more.
 </td></tr>
-<tr><td align="left" valign="top">&bull; <a href="#Internals">Internals</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">For all the world to see.
+<tr><td align="left" valign="top">&bull; <a href="#Functions">Functions</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Ready to go.
 </td></tr>
 </table>
 
 <hr>
-<a name="Using-ra_002dra"></a>
+<a name="Using-ra_003a_003a"></a>
 <div class="header">
 <p>
-Next: <a href="#Containers-and-views" accesskey="n" rel="next">Containers and views</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Containers-and-views" accesskey="n" rel="next">Containers and views</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
-<a name="Using-ra_002dra-1"></a>
-<h3 class="section">2.1 Using ra-ra</h3>
+<a name="Using-ra_003a_003a-1"></a>
+<h3 class="section">2.1 Using <code>ra::</code></h3>
 
-<p>ra-ra is a header only library with no dependencies, so you just need to place the <code>ra/</code> folder somewhere in your include path and add <code>#include &lt;ra/operators.H&gt;</code> and <code>&lt;ra/io.H&gt;</code> at the top of your sources.
+<p><code>ra::</code> is a header only library with no dependencies, so you just need to place the &lsquo;<samp>ra/</samp>&rsquo; folder somewhere in your include path and add <code>#include &quot;ra/operators.H&quot;</code> and <code>&quot;ra/io.H&quot;</code> at the top of your sources.
 </p>
-<p>A C++14 compiler with partial C++17 support is required. At the time of writing this means gcc 6.2 with <code>-std=c++1z</code>. Most tests pass under clang 3.9 with a couple of extra flags (<code>-Wno-missing-braces</code>, <code>-DRA_OPTIMIZE_SMALLVECTOR=0</code>).
+<p>A C++14 compiler with partial C++17 support is required. At the time of writing this means gcc 6.3 with <samp>-std=c++1z</samp>. Most tests pass under clang 4.0 with a couple of extra flags (<code>-Wno-missing-braces</code>, <samp>-DRA_OPTIMIZE_SMALLVECTOR=0</samp>).
 </p>
 <p>Here is a minimal program:
 </p>
 <div class="example">
-<pre class="verbatim">#include &lt;ra/operators.H&gt;
-#include &lt;ra/io.H&gt;
+<pre class="verbatim">#include &quot;ra/operators.H&quot;
+#include &quot;ra/io.H&quot;
 #include &lt;iostream&gt;
 
 int main()
@@ -326,25 +339,25 @@ int main()
     ra::Owned&lt;char, 2&gt; A({2, 5}, &quot;helloworld&quot;);
     std::cout &lt;&lt; format_array(transpose&lt;1, 0&gt;(A), false, &quot;|&quot;) &lt;&lt; std::endl;
 }
-</pre><pre class="example">  -|
-h|w
-e|o
-l|r
-l|l
-d|d
+</pre><pre class="example">-| h|w
+   e|o
+   l|r
+   l|l
+   d|d
 </pre></div>
 
-
+<p>You may want to <code>#include &quot;ra/real.H&quot;</code> and <code>&quot;ra/complex.H&quot;</code>. These put some functions in the global namespace that make it easier to work on scalars or array expressions indistinctly. They are not required for the rest of the library to function.
+</p>
 <hr>
 <a name="Containers-and-views"></a>
 <div class="header">
 <p>
-Next: <a href="#Array-operations" accesskey="n" rel="next">Array operations</a>, Previous: <a href="#Using-ra_002dra" accesskey="p" rel="prev">Using ra-ra</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Array-operations" accesskey="n" rel="next">Array operations</a>, Previous: <a href="#Using-ra_003a_003a" accesskey="p" rel="prev">Using <code>ra::</code></a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Containers-and-views-1"></a>
 <h3 class="section">2.2 Containers and views</h3>
 
-<p>ra-ra offers two kinds of data objects. The first is the <em>container</em>, whose defining characteristic is that it owns its data. Creating a container uses memory and destroying it causes that memory to be freed.
+<p><code>ra::</code> offers two kinds of data objects. The first is the <em>container</em>, whose defining characteristic is that it owns its data. Creating a container uses memory and destroying it causes that memory to be freed.
 </p>
 <p>There are three kinds of containers: fixed size, fixed rank/variable size, and variable rank. Here fixed means &lsquo;compile time constant&rsquo; while variable is normally a run time constant. (Some variable size arrays can be resized but variable rank arrays cannot normally have their rank changed. Instead, you create a new container or view with the rank you want.)
 </p>
@@ -359,7 +372,7 @@ Next: <a href="#Array-operations" accesskey="n" rel="next">Array operations</a>,
 }
 </pre></div>
 
-<p>The main reason to have all these different types is performance; the compiler can do a much better job when it knows the size or the rank of the array. Also, the sizes of a fixed size array do not need to be stored in memory so if you have thousands of small arrays it certainly pays off to use the fixed size types for them. Fixed size or fixed rank arrays are also safer to use; sometimes ra-ra will be able to detect errors in the sizes or ranks of array operands at compile time, if the appropriate types are used.
+<p>The main reason to have all these different types is performance; the compiler can do a better job when it knows the size or the rank of the array. Also, the sizes of a fixed size array do not need to be stored in memory, so when you have thousands of small arrays it does pays off to use the fixed size types for them. Fixed size or fixed rank arrays are also safer to use; sometimes <code>ra::</code> will be able to detect errors in the sizes or ranks of array operands at compile time, if the appropriate types are used.
 </p>
 <p>Container constructors come in two main forms. The first takes a single argument which is copied into the new container. This argument provides shape information if the container type requires it.
 </p>
@@ -377,10 +390,11 @@ ra::Owned&lt;double&gt; d = 0.;        // d is a 0-array with one element d()==0
 ra::Owned&lt;double&gt; b({2, 3}, a);      // b has size 2x3 and a is copied into b
 </pre></div>
 
-<p>The last example may result in an error if the shape of <code>a</code> and {2,&nbsp;<!-- /@w -->3} don&rsquo;t match. Here the shape of <code>1.</code> (which is ()) matches (2,&nbsp;<!-- /@w -->3) by a mechanism of rank extension (see <a href="#Rank-extension">Rank extension</a>).
+<p>The last example may result in an error if the shape of <code>a</code> and {2,&nbsp;<!-- /@w -->3} don&rsquo;t match. Here the shape () of <code>1.</code> matches (2,&nbsp;<!-- /@w -->3) by a mechanism of rank extension (see <a href="#Rank-extension">Rank extension</a>).
 </p>
 <p>Finally, there are special constructors where the content argument is either a pointer or an <code>std::initializer_list</code>. This argument isn&rsquo;t used for shape <a name="DOCF1" href="#FOOT1"><sup>1</sup></a>, but only as the (row-major) ravel of the content. The pointer constructor is unsafe —use at your own risk! Nested <code>std::initializer_list</code> isn&rsquo;t supported yet, but may be supported in the future.
 </p>
+<a name="index-order_002c-column_002dmajor"></a>
 <div class="example">
 <pre class="verbatim">ra::Owned&lt;double, 2&gt; a({2, 3}, {1, 2, 3, 4, 5, 6}); // {{1, 2, 3}, {4, 5, 6}}
 
@@ -395,12 +409,12 @@ using strides = mp::int_list&lt;1, 2&gt;;
 ra::SmallArray&lt;real, sizes, strides&gt; a { 1, 2, 3, 4, 5, 6 }; // {{1, 2, 3}, {4, 5, 6}} stored column-major
 </pre></div>
 
-<p>Sometimes the pointer constructor gets in the way (TODO): </p>
+<a name="x_002dscalar_002dchar_002dstar"></a><p>Sometimes the pointer constructor gets in the way (see <a href="#x_002dscalar"><code>scalar</code></a>): </p>
 <div class="example">
-<pre class="verbatim">ra::Owned&lt;char const *, 1&gt; A({3}, &quot;hello&quot;); // ERROR: try to convert char to char const *
+<pre class="verbatim">ra::Owned&lt;char const *, 1&gt; A({3}, &quot;hello&quot;); // error: try to convert char to char const *
 ra::Owned&lt;char const *, 1&gt; A({3}, ra::scalar(&quot;hello&quot;)); // ok, &quot;hello&quot; is a single item
 std::cout &lt;&lt; format_array(A, false, &quot;|&quot;) &lt;&lt; std::endl;
-</pre><pre class="example">  -| hello|hello|hello
+</pre><pre class="example">-| hello|hello|hello
 </pre></div>
 
 
@@ -423,7 +437,7 @@ auto c1 = c(1);
 c1(2) = 9.;                      // c(1, 2) = 9.
 </pre></div>
 
-<p>Just as for containers, there are separate types of views depending on whether the size is known at compile time, the rank is known at compile time but the size is not, or neither the size nor the rank are known at compile time. ra-ra has functions to create the most common kinds of views:
+<p>Just as for containers, there are separate types of views depending on whether the size is known at compile time, the rank is known at compile time but the size is not, or neither the size nor the rank are known at compile time. <code>ra::</code> has functions to create the most common kinds of views:
 </p>
 <div class="example">
 <pre class="verbatim">ra::Owned&lt;double&gt; c({2, 3}, {1, 2, 3, 4, 5, 6});
@@ -431,7 +445,7 @@ auto ct = transpose&lt;1, 0&gt;(c); // {{1, 4}, {2, 5}, {3, 6}}
 auto cr = reverse(c, 0); // {{4, 5, 6}, {1, 2, 3}}
 </pre></div>
 
-<p>However, views can point to anywhere in memory and that memory doesn&rsquo;t have to belong to a ra-ra container. For example:
+<p>However, views can point to anywhere in memory and that memory doesn&rsquo;t have to belong to a <code>ra::</code> container. For example:
 </p>
 <div class="example">
 <pre class="verbatim">int raw[6] = {1, 2, 3, 4, 5, 6};
@@ -439,7 +453,7 @@ ra::View&lt;int&gt; v1({{2, 3}, {3, 1}}, raw); // view with sizes {2, 3} strides
 ra::View&lt;int&gt; v2({2, 3}, raw);           // same, default C (row-major) strides
 </pre></div>
 
-<p>Containers can be treated as views and the container types convert implicitly to view types of the same &lsquo;fixedness&rsquo;. Therefore if you declare a function
+<p>Containers can be treated as views and the container types convert implicitly to view types of the same &lsquo;fixedness&rsquo;. If you declare a function
 </p>
 <div class="example">
 <pre class="verbatim">void f(ra::View&lt;int, 3&gt; &amp; v);
@@ -452,7 +466,7 @@ ra::View&lt;int&gt; v2({2, 3}, raw);           // same, default C (row-major) st
 <a name="Array-operations"></a>
 <div class="header">
 <p>
-Next: <a href="#Rank-extension" accesskey="n" rel="next">Rank extension</a>, Previous: <a href="#Containers-and-views" accesskey="p" rel="prev">Containers and views</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Rank-extension" accesskey="n" rel="next">Rank extension</a>, Previous: <a href="#Containers-and-views" accesskey="p" rel="prev">Containers and views</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Array-operations-1"></a>
 <h3 class="section">2.3 Array operations</h3>
@@ -466,7 +480,7 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, a);
 </pre><pre class="example">&rArr; s = 21.
 </pre></div>
 
-<p>To construct an array expression but stop short of executing it, use the function <code>map</code>. The expression will be executed implicitly when it is assigned to a view, printed out, etc.
+<p>To construct an array expression but stop short of traversing it, use the function <code>map</code>. The expression will be traversed when it is assigned to a view, printed out, etc.
 </p>
 <div class="example">
 <pre class="verbatim">using T = ra::Small&lt;double, 2, 2&gt;;
@@ -485,7 +499,7 @@ for_each([](auto &amp;&amp; ab, auto &amp;&amp; d) { d = ab; },
 map([](auto &amp;&amp; a, auto &amp;&amp; b) { return a+b; }, a, b), d); // same as (1)
 </pre></div>
 
-<p>The operator of an expression may return a reference and you may assign to an expression in that case. ra-ra will complain if the expression is somehow not assignable.
+<p>The operator of an expression may return a reference and you may assign to an expression in that case. <code>ra::</code> will complain if the expression is somehow not assignable.
 </p>
 <div class="example">
 <pre class="verbatim">T d = 0;
@@ -493,7 +507,7 @@ map([](auto &amp; d) -&gt; decltype(auto) { return d; }, d) // just pass d along
 = map([](auto &amp;&amp; a, auto &amp;&amp; b) { return a+b; }, a, b); // same as (1)
 </pre></div>
 
-<p>ra-ra defines many shortcuts for common array operations. You can of course just do:
+<p><code>ra::</code> defines many shortcuts for common array operations. You can of course just do:
 </p>
 <div class="example">
 <pre class="verbatim">T c = a+b; // same as (1)
@@ -503,7 +517,7 @@ map([](auto &amp; d) -&gt; decltype(auto) { return d; }, d) // just pass d along
 <a name="Rank-extension"></a>
 <div class="header">
 <p>
-Next: <a href="#Subarray-iteration" accesskey="n" rel="next">Subarray iteration</a>, Previous: <a href="#Array-operations" accesskey="p" rel="prev">Array operations</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Cell-iteration" accesskey="n" rel="next">Cell iteration</a>, Previous: <a href="#Array-operations" accesskey="p" rel="prev">Array operations</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Rank-extension-1"></a>
 <h3 class="section">2.4 Rank extension</h3>
@@ -537,9 +551,12 @@ Next: <a href="#Subarray-iteration" accesskey="n" rel="next">Subarray iteration<
 [n₀ n₁ ... n₍ₛ₋₁₎]
 </pre></blockquote>
 
+<a name="index-shape-agreement_002c-prefix"></a>
+<a name="index-shape-agreement_002c-suffix"></a>
+<a name="index-Numpy"></a>
 <p>This rank extension rule is used by J REF and is known as <em>prefix agreement</em>. (The opposite rule of <em>suffix agreement</em> is used, for example, in Numpy REF.)
 </p>
-<p>You can verify that the prefix agreement rule is distributive. Therefore it can be applied to nested expressions or to expressions with any number of arguments. This rule is applied systematically throughout ra-ra, even in assignment expressions. For example,
+<p>As you can verify, that the prefix agreement rule is distributive. Therefore it can be applied to nested expressions or to expressions with any number of arguments. It is applied systematically throughout <code>ra::</code>, even in assignments. For example,
 </p>
 <div class="example">
 <pre class="verbatim">ra::Small&lt;int, 3&gt; x {3, 5, 9};
@@ -561,33 +578,79 @@ b += transpose&lt;0, 1, 1&gt;(a); // b(i) = ∑ⱼ a(i, j, j)
 </pre><pre class="example">&rArr; b = {0, 3, 6, 9, 12}
 </pre></div>
 
-<p>An obvious weakness of prefix agreement is that sometimes the axes you want to match are not the prefix axes. Obviously transposing the axes before extension is a workaround. For a more general form of rank extension, see <a href="#The-rank-conjunction">The rank conjunction</a>.
+<p>An obvious weakness of prefix agreement is that sometimes the axes you want to match are not the prefix axes. Obviously <a href="#x_002dtranspose">transposing</a> the axes before extension is a workaround. For a more general form of rank extension, see <a href="#The-rank-conjunction">The rank conjunction</a>.
 </p>
+<a name="index-Numpy-1"></a>
+<a name="index-broadcasting_002c-singleton"></a>
 <p>Other languages have a feature similar to rank extension called &lsquo;broadcasting&rsquo;. For example, in the way it&rsquo;s implemented in Numpy, an array of shape [A B 1 D] will match an array of shape [A B C D]. The process of broadcasting consists in inserting so-called &lsquo;singleton dimensions&rsquo; (axes with size one) to align the axes that one wishes to match. This is more general than prefix agreement, because any axes can be matched. You can think of prefix agreement as the case where all the singleton dimensions are added to the end of the shape.
 </p>
-<p>Singleton broadcasting isn&rsquo;t entirely general either, since it doesn&rsquo;t handle transposition. Another drawback is that it muddles the distinction between a scalar and a vector of size 1. Sometimes, an axis of size 1 is no more than that, and if 2!=3 is a size error, it isn&rsquo;t obvious why 1!=2 shouldn&rsquo;t be.
+<p>Singleton broadcasting still isn&rsquo;t entirely general, since it doesn&rsquo;t handle transposition. Another drawback is that it muddles the distinction between a scalar and a vector of size 1. Sometimes, an axis of size 1 is no more than that, and if 2!=3 is a size error, it isn&rsquo;t obvious why 1!=2 shouldn&rsquo;t be.
 </p>
 <hr>
-<a name="Subarray-iteration"></a>
+<a name="Cell-iteration"></a>
 <div class="header">
 <p>
-Next: <a href="#Slicing" accesskey="n" rel="next">Slicing</a>, Previous: <a href="#Rank-extension" accesskey="p" rel="prev">Rank extension</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Slicing" accesskey="n" rel="next">Slicing</a>, Previous: <a href="#Rank-extension" accesskey="p" rel="prev">Rank extension</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
-<a name="Subarray-iteration-1"></a>
-<h3 class="section">2.5 Subarray iteration</h3>
+<a name="Cell-iteration-1"></a>
+<h3 class="section">2.5 Cell iteration</h3>
 
+<p><code>map</code> and <code>for_each</code> apply their operators to each element of their arguments; in other words, to the 0-cells of the arguments. But it is possible to specify directly the rank of the cells that one iterates over:
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;double, 3&gt; a({5, 4, 3}, ra::_0);
+for_each([](auto &amp;&amp; b) { /* b has shape (5 4 3) */ }, iter&lt;3&gt;(a));
+for_each([](auto &amp;&amp; b) { /* b has shape (4 3) */ }, iter&lt;2&gt;(a));
+for_each([](auto &amp;&amp; b) { /* b has shape (3) */ }, iter&lt;1&gt;(a));
+for_each([](auto &amp;&amp; b) { /* b has shape () */ }, iter&lt;0&gt;(a)); // elements
+for_each([](auto &amp;&amp; b) { /* b has shape () */ }, a); // same as iter&lt;0&gt;(a); default
+</pre></div>
+
+<p>One may specify the <em>frame</em> rank instead:
+</p>
+<div class="example">
+<pre class="verbatim">for_each([](auto &amp;&amp; b) { /* b has shape () */ }, iter&lt;-3&gt;(a)); // same as iter&lt;0&gt;(a)
+for_each([](auto &amp;&amp; b) { /* b has shape (3) */ }, iter&lt;-2&gt;(a)); // same as iter&lt;1&gt;(a)
+for_each([](auto &amp;&amp; b) { /* b has shape (4 3) */ }, iter&lt;-1&gt;(a)); // same as iter&lt;2&gt;(a)
+</pre></div>
+
+<p>In this way it is possible to match shapes in various ways. Compare
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;double, 2&gt; a({2, 3}, {1, 2, 3,  4, 5, 6});
+ra::Owned&lt;double, 2&gt; b({2}, {10, 20});
+ra::Owned&lt;double, 2&gt; c = a * b; // multiply (each item of a) by (each item of b)
+</pre><pre class="example">&rArr; a = {{10, 20, 30}, {80, 100, 120}}
+</pre></div>
+
+<p>with
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;double, 2&gt; a({2, 3}, {1, 2, 3,  4, 5, 6});
+ra::Owned&lt;double, 2&gt; b({3}, {10, 20, 30});
+ra::Owned&lt;double, 2&gt; c({2, 3}, 0.);
+iter&lt;1&gt;(c) = iter&lt;1&gt;(a) * iter&lt;1&gt;(b); // multiply (each item of a) by (b)
+</pre><pre class="example">&rArr; a = {{10, 40, 90}, {40, 100, 180}}
+</pre></div>
+
+<p>Note that in this case we cannot construct <code>c</code> directly from <code>iter&lt;1&gt;(a) * iter&lt;1&gt;(b)</code>, since the constructor for <code>ra::Owned</code> matches its argument using (the equivalent of) <code>iter&lt;0&gt;(*this)</code>. See <a href="#x_002diter"><code>iter</code></a> for more examples.
+</p>
+<p>Cell iteration is best used when the operations take naturally operands of rank &gt; 0; for instance, the operation &lsquo;determinant of a matrix&rsquo; is naturally of rank 2. When the operation is of rank 0, such as <code>*</code> above, there may be faster ways to rearrange shapes for matching (see <a href="#The-rank-conjunction">The rank conjunction</a>).
+</p>
+<p>FIXME More examples.
+</p>
 <hr>
 <a name="Slicing"></a>
 <div class="header">
 <p>
-Next: <a href="#Special-objects" accesskey="n" rel="next">Special objects</a>, Previous: <a href="#Subarray-iteration" accesskey="p" rel="prev">Subarray iteration</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Special-objects" accesskey="n" rel="next">Special objects</a>, Previous: <a href="#Cell-iteration" accesskey="p" rel="prev">Cell iteration</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Slicing-1"></a>
 <h3 class="section">2.6 Slicing</h3>
 
-<p>Slicing is an array extension of the subscripting operation. However, tradition and convenience have given it a special status in most array languages, together with some peculiar semantics that ra-ra supports.
+<p>Slicing is an array extension of the subscripting operation. However, tradition and convenience have given it a special status in most array languages, together with some peculiar semantics that <code>ra::</code> supports.
 </p>
-<p>The form of the scripting operator <code>A(i₀, i₁, ...)</code> makes it plain that <code>A</code> is a function of <code>rank(A)</code> integer arguments. Therefore an array extension is immediately available through <code>map</code>. For example:
+<p>The form of the scripting operator <code>A(i₀, i₁, ...)</code> makes it plain that <code>A</code> is a function of <code>rank(A)</code> integer arguments. An array extension is immediately available through <code>map</code>. For example:
 </p>
 <div class="example">
 <pre class="verbatim">ra::Owned&lt;double, 1&gt; a = {1., 2., 3., 4.};
@@ -627,7 +690,9 @@ ra::Owned&lt;double, 2&gt; b = A(i, j);
 
 <p><code>A(i, j, ...)</code> is the <em>outer product</em> of the indices <code>(i, j, ...)</code> with operator <code>A</code>.
 </p>
-<p>This operation sees much more use in practice than <code>map(A, i, j ...)</code>. Besides, when the subscripts <code>i, j, ...</code> are scalars or <em>linear ranges</em> (integer sequences of the form <code>(o, o+s, ..., o+s*(n-1))</code>, the subscripting can be performed inmediately at constant cost and without needing to construct an expression object. This optimization is called <em>beating</em> REF. ra-ra is not smart enough to know when an arbitrary expression might be a linear range, so the following special objects are provided:
+<p>This operation sees much more use in practice than <code>map(A, i, j ...)</code>. Besides, when the subscripts <code>i, j, ...</code> are scalars or <em>linear ranges</em> (integer sequences of the form <code>(o, o+s, ..., o+s*(n-1))</code>, the subscripting can be performed inmediately at constant cost and without needing to construct an expression object. This optimization is called <a href="#Drag-along-and-beating"><em>beating</em></a>.
+</p>
+<p><code>ra::</code> isn&rsquo;t smart enough to know when an arbitrary expression might be a linear range, so the following special objects are provided:
 </p>
 <dl>
 <dt><a name="index-iota"></a>Special&nbsp;object<!-- /@w -->: <strong>iota</strong> <em>count [start:0 [step:1]]</em></dt>
@@ -687,6 +752,21 @@ auto m = a(ra::dots&lt;1&gt;, 1); // second column of a
 
 <p>This is useful when writing rank-generic code, see <code>examples/maxwell.C</code> in the distribution for an example.
 </p>
+<dl>
+<dt><a name="index-newaxis_003cn_003e"></a>Special&nbsp;object<!-- /@w -->: <strong>newaxis&lt;n&gt;</strong></dt>
+<dd><p>Inserts <code>n</code> new axes at the subscript position. <code>n</code> must not be negative. The new axes have size 1 and stride 0.
+</p></dd></dl>
+
+<p>This object cannot stand alone as an array expression. All the examples below result in <code>View</code> objects:
+</p>
+<div class="example">
+<pre class="verbatim">auto h = a(newaxis&lt;0&gt;); // same as (1)
+auto i = a(newaxis&lt;1&gt;); // same contents as ra::Owned&lt;int, 2&gt; a({1, 3, 2}, {1, 2, 3, 4, 5, 6})
+</pre></div>
+
+<a name="index-broadcasting_002c-singleton-1"></a>
+<p><code>newaxis&lt;n&gt;</code> main use is to prepare arguments for broadcasting. However, since argument agreement in <code>ra::</code> requires exact size match on all dimensions, this isn&rsquo;t currently as useful as in e.g. Numpy where dimensions of size 1 match dimensions of any other size. A more flexible syntax <code>newaxis(n0, n1...)</code> to insert axes of arbitrary sizes may be implemented in the future.
+</p>
 <p>In addition to the special objects listed above, you can also omit any trailing <code>ra::all</code> subscripts. For example:
 </p>
 <div class="example">
@@ -703,34 +783,52 @@ auto a10 = a(1, 0); // same as a(1, 0, ra::all)
 <a name="Special-objects"></a>
 <div class="header">
 <p>
-Next: <a href="#The-rank-conjunction" accesskey="n" rel="next">The rank conjunction</a>, Previous: <a href="#Slicing" accesskey="p" rel="prev">Slicing</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#The-rank-conjunction" accesskey="n" rel="next">The rank conjunction</a>, Previous: <a href="#Slicing" accesskey="p" rel="prev">Slicing</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Special-objects-1"></a>
 <h3 class="section">2.7 Special objects</h3>
+
+<dl>
+<dt><a name="index-TensorIndex_003cn_002c"></a>Special&nbsp;object<!-- /@w -->: <strong>TensorIndex&lt;n,</strong> <em>integer_type=ra::dim_t&gt;</em></dt>
+<dd><p><code>TensorIndex&lt;n&gt;</code> represents the <code>n</code>-th index of an array expression. <code>TensorIndex&lt;n&gt;</code> is itself an array expression of rank <code>n</code>-1 and size undefined. It must be used with other terms whose dimensions are defined, so that the overall shape of the array expression can be determined.
+</p>
+<p><code>ra::</code> offers the shortcut <code>ra::_0</code> for <code>ra::TensorIndex&lt;0&gt;{}</code>, etc.
+</p></dd></dl>
+
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;int, 1&gt; v = {1, 2, 3};
+cout &lt;&lt; (v - ra::_0) &lt;&lt; endl; // { 1-0, 2-1, 3-2 }
+// cout &lt;&lt; (ra::_0) &lt;&lt; endl; // error: TensorIndex cannot drive array expression
+// cout &lt;&lt; (v - ra::_1) &lt;&lt; endl; // error: TensorIndex cannot drive array expression
+ra::Owned&lt;int, 2&gt; a({3, 2}, 0);
+cout &lt;&lt; (a + ra::_0 - ra::_1) &lt;&lt; endl; // {{0, -1, -2}, {1, 0, -1}, {2, 1, 0}}
+</pre></div>
+
+<p>Note that array expressions using <code>TensorIndex</code> will generally be slower than array expressions not using <code>TensorIndex</code>, especially if they have rank &gt; 1, because the presence of <code>TensorIndex</code> prevents nested loops from being flattened (see <a href="#Internals">Internals</a>). </p>
 
 <hr>
 <a name="The-rank-conjunction"></a>
 <div class="header">
 <p>
-Next: <a href="#Compatibility" accesskey="n" rel="next">Compatibility</a>, Previous: <a href="#Special-objects" accesskey="p" rel="prev">Special objects</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Compatibility" accesskey="n" rel="next">Compatibility</a>, Previous: <a href="#Special-objects" accesskey="p" rel="prev">Special objects</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="The-rank-conjunction-1"></a>
 <h3 class="section">2.8 The rank conjunction</h3>
 
-<p>We have seen in <a href="#Subarray-iteration">Subarray iteration</a> that it is possible to treat an r-array as an array of lower rank with subarrays as its elements. In the <code>.iter&lt;cell rank&gt;()</code> construction, this &lsquo;exploding&rsquo; is performed (notionally) on the argument; the operation of the array expression is applied blindly to these cells, whatever they turn out to be.
+<p>We have seen in <a href="#Cell-iteration">Cell iteration</a> that it is possible to treat an r-array as an array of lower rank with subarrays as its elements. With the <a href="#x_002diter"><code>iter&lt;cell rank&gt;</code></a> construction, this &lsquo;exploding&rsquo; is performed (notionally) on the argument; the operation of the array expression is applied blindly to these cells, whatever they turn out to be.
 </p>
 <div class="example">
-<pre class="verbatim">for_each(sort, A.iter&lt;1&gt;()); // (in ra-ra) sort is a regular function, cell rank must be given
-for_each(sort, A.iter&lt;0&gt;()); // (in ra-ra) error, bad cell rank
+<pre class="verbatim">for_each(sort, A.iter&lt;1&gt;()); // (in ra::) sort is a regular function, cell rank must be given
+for_each(sort, A.iter&lt;0&gt;()); // (in ra::) error, bad cell rank
 </pre></div>
 
-<p>The array language J has instead the concept of <em>verb rank</em>. Every function (or <em>verb</em>) has an associated cell rank for each of its arguments. Therefore <code>.iter&lt;cell rank&gt;()</code> is not needed.
+<p>The array language J has instead the concept of <em>verb rank</em>. Every function (or <em>verb</em>) has an associated cell rank for each of its arguments. Therefore <code>iter&lt;cell rank&gt;</code> is not needed.
 </p>
 <div class="example">
-<pre class="verbatim">for_each(sort_rows, A); // (not in ra-ra) will iterate over 1-cells of A, sort_rows knows
+<pre class="verbatim">for_each(sort_rows, A); // (not in ra::) will iterate over 1-cells of A, sort_rows knows
 </pre></div>
 
-<p>ra-ra doesn&rsquo;t have &lsquo;verb ranks&rsquo; yet. In practice one can think of ra-ra&rsquo;s operations as having a rank of 0. However, ra-ra supports a limited form of J&rsquo;s <em>rank conjunction</em>.
+<p><code>ra::</code> doesn&rsquo;t have &lsquo;verb ranks&rsquo; yet. In practice one can think of <code>ra::</code>&rsquo;s operations as having a verb rank of 0. However, <code>ra::</code> supports a limited form of J&rsquo;s <em>rank conjunction</em> with the function <a href="#x_002dwrank"><code>wrank</code></a>.
 </p>
 <p>This is an operator that takes one verb (such operators are known as <em>adverbs</em> in J) and produces another verb with different ranks. These ranks are used for rank extension through prefix agreement, but then the original verb is used on the cells that result. The rank conjunction can be nested, and this allows repeated rank extension before the innermost operation is applied.
 </p>
@@ -765,7 +863,7 @@ b: 3 | 2
 b: 3 | 2
 </pre></div>
 
-<p>This use of the rank conjunction is packaged in ra-ra as the <a href="#x_002dfrom"><code>from</code></a> operator. It supports any number of arguments, not only two.
+<p>This use of the rank conjunction is packaged in <code>ra::</code> as the <a href="#x_002dfrom"><code>from</code></a> operator. It supports any number of arguments, not only two.
 </p>
 <div class="example">
 <pre class="verbatim">ra::Owned&lt;int, 1&gt; a = {1, 2, 3};
@@ -798,7 +896,7 @@ A: m | p |
 B:   | p | n
 </pre></div>
 
-<p>The final operation is a standard operation on arrays of scalars. In actual ra-ra syntax:
+<p>The final operation is a standard operation on arrays of scalars. In actual <code>ra::</code> syntax:
 </p>
 <div class="example">
 <pre class="verbatim">ra::Owned A({3, 2}, {1, 2, 3, 4, 5, 6});
@@ -810,47 +908,402 @@ for_each(ra::wrank&lt;1, 1, 2&gt;(ra::wrank&lt;1, 0, 1&gt;([](auto &amp;&amp; c,
 
 <p>Note that <code>wrank</code> cannot be used to transpose axes in general.
 </p>
-<p>I hope that in the future something like <code>C(i, j) += A(i, k)*B(k, j)</code>, where <code>i, j, k</code> are special objects, can be automatically translated to the requisite combination of <code>wrank</code> and perhaps also <code>transpose</code>. For the time being, you have to align or transpose the axes yourself.
+<p>I hope that in the future something like <code>C(i, j) += A(i, k)*B(k, j)</code>, where <code>i, j, k</code> are special objects, can be automatically translated to the requisite combination of <code>wrank</code> and perhaps also <a href="#x_002dtranspose"><code>transpose</code></a>. For the time being, you have to align or transpose the axes yourself.
 </p>
 <hr>
 <a name="Compatibility"></a>
 <div class="header">
 <p>
-Next: <a href="#Extension" accesskey="n" rel="next">Extension</a>, Previous: <a href="#The-rank-conjunction" accesskey="p" rel="prev">The rank conjunction</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Extension" accesskey="n" rel="next">Extension</a>, Previous: <a href="#The-rank-conjunction" accesskey="p" rel="prev">The rank conjunction</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Compatibility-1"></a>
 <h3 class="section">2.9 Compatibility</h3>
 
+<a name="Using-other-C-and-C_002b_002b-types-with-ra_003a_003a"></a>
+<h4 class="subsection">2.9.1 Using other C and C++ types with <code>ra::</code></h4>
+
+<a name="index-foreign-type"></a>
+<p><code>ra::</code> is able to accept certain types from outside <code>ra::</code> (<em>foreign types</em>) as array expressions. Generally it is enough to mix the foreign type with a type from <code>ra::</code> and let deduction work its magic.
+</p>
+<div class="example">
+<pre class="verbatim">std::vector&lt;int&gt; x = {1, 2, 3};
+ra::Small&lt;int, 3&gt; y = {6, 5, 4};
+cout &lt;&lt; (x-y) &lt;&lt; endl;
+</pre><pre class="example">-| -5 -3 -1
+</pre></div>
+
+<a name="index-start"></a>
+<p>Foreign types can be brought into <code>ra::</code> explicitly with the function <a href="#x_002dstart"><code>start</code></a>.
+</p>
+<div class="example">
+<pre class="verbatim">std::vector&lt;int&gt; x = {1, 2, 3};
+cout &lt;&lt; sum(ra::start(x)) &lt;&lt; endl;
+cout &lt;&lt; ra::sum(x) &lt;&lt; endl;
+</pre><pre class="example">-| 6
+   6
+</pre></div>
+
+<p>The following types are accepted as foreign types:
+</p>
+<ul>
+<li> <code>std::vector</code>
+produces an expression of rank 1 and variable size.
+</li><li> <code>std::array</code>
+produces an expression of rank 1 and fixed size.
+</li><li> Builtin arrays
+produce an expression of positive rank and fixed size.
+</li><li> Raw pointers
+produce an expression of rank 1 and <em>undefined</em> size. Raw pointers must always be brought into <code>ra::</code> explicitly with the function <a href="#x_002dptr"><code>ptr</code></a>.
+</li></ul>
+
+<p>Compare:
+</p>
+<div class="example">
+<pre class="verbatim">int p[] = {1, 2, 3};
+int * z = p;
+ra::Owned&lt;int, 1&gt; q {1, 2, 3};
+q += p; // ok, q is ra::, p is foreign object with size info
+ra::start(p) += q; // can't redefine operator+=(int[]), foreign needs ra::start()
+// z += q; // error: raw pointer needs ra::ptr()
+ra::ptr(z) += p; // ok, size is determined by foreign object p
+</pre></div>
+
+<a name="x_002dis_002dscalar"></a><p>Some types are accepted automatically as scalars. These include:
+</p><ul>
+<li> Any type <code>T</code> for which <code>std::is_scalar&lt;T&gt;::value</code> is true, <em>except</em> pointers. These include <code>char</code>, <code>int</code>, <code>double</code>, etc.
+</li><li> <code>std::complex&lt;T&gt;</code>, if you import <code>ra/complex.H</code>.
+</li></ul>
+
+<p>You can add your own types as scalar types with the following declaration (see <code>ra/complex.H</code>):
+</p>
+<pre class="verbatim">    namespace ra { template &lt;&gt; constexpr bool is_scalar_def&lt;MYTYPE&gt; = true; }
+</pre>
+<p>Otherwise, you can bring a scalar object into <code>ra::</code> on the spot, with the function <a href="#x_002dscalar"><code>scalar</code></a>.
+</p>
+<a name="Using-ra_003a_003a-types-with-the-STL"></a>
+<h4 class="subsection">2.9.2 Using <code>ra::</code> types with the STL</h4>
+
+<p>General <code>ra::</code> <a href="#Containers-and-views">views</a> provide STL compatible <code>ForwardIterator</code>s with the members <code>begin()</code> and <code>end()</code>. These iterators traverse the elements of the array (0-cells) in row major order.
+</p>
+<p>For <a href="#Containers-and-views">containers</a> <code>begin()</code> provides <code>RandomAccessIterator</code>s, which is handy for certain functions such as <code>sort</code>. There&rsquo;s no reason why all views couldn&rsquo;t provide <code>RandomAccessIterator</code>, but these wouldn&rsquo;t be efficient in general for ranks above 1 and I haven&rsquo;t implemented them &mdash;those <code>RandomAccessIterator</code> are in fact raw pointers.
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;int&gt; x {3, 2, 1}; // x is a Container
+auto y = x(); // y is a View on x
+// std::sort(y.begin(), y.end()); // error: y.begin() is not RandomAccessIterator
+std::sort(x.begin(), x.end());
+@result{} x = @{1, 2, 3@}
+</pre></div>
+
+<a name="Using-ra_003a_003a-types-with-other-libraries"></a>
+<h4 class="subsection">2.9.3 Using <code>ra::</code> types with other libraries</h4>
+
+<p>When you have to pass arrays back and forth between your program and an external library, perhaps even another language, it is necessary for both sides to agree on a memory layout. <code>ra::</code> gives you access to its own memory layout and allows you to obtain a <code>ra::</code> view on any type of memory.
+</p>
+<p>FIXME lapack example
+FIXME fftw example
+FIXME Guile example
+</p>
 <hr>
 <a name="Extension"></a>
 <div class="header">
 <p>
-Next: <a href="#Internals" accesskey="n" rel="next">Internals</a>, Previous: <a href="#Compatibility" accesskey="p" rel="prev">Compatibility</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#Functions" accesskey="n" rel="next">Functions</a>, Previous: <a href="#Compatibility" accesskey="p" rel="prev">Compatibility</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Extension-1"></a>
 <h3 class="section">2.10 Extension</h3>
+
+<table class="menu" border="0" cellspacing="0">
+<tr><td align="left" valign="top">&bull; <a href="#New-array-operations" accesskey="1">New array operations</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">
+</td></tr>
+</table>
+
+<a name="New-scalar-types"></a>
+<h4 class="subsection">2.10.1 New scalar types</h4>
+
+<p><code>ra::</code> will let you construct arrays of arbitrary types out of the box. This is the same functionality you get with e.g. <code>std::vector</code>.
+</p>
+<div class="example">
+<pre class="verbatim">struct W { int x; }
+ra::Owned&lt;W, 2&gt; w({2, 2}, { {4}, {2}, {1}, {3} });
+cout &lt;&lt; W(1, 1).x &lt;&lt; endl;
+cout &lt;&lt; amin(map([](auto &amp;&amp; x) { return w.x; }, w)) &lt;&lt; endl;
+</pre><pre class="example">-| 3
+   1
+</pre></div>
+
+<p>However, if you want to mix arbitrary types in array operations, you&rsquo;ll need to tell <code>ra::</code> that that is actually what you want &mdash;this is to avoid conflicts with other libraries.
+</p>
+<div class="example">
+<pre class="verbatim">namespace ra { template &lt;&gt; constexpr bool is_scalar_def&lt;W&gt; = true; }
+...
+W ww {11};
+for_each([](auto &amp;&amp; x, auto &amp;&amp; y) { cout &lt;&lt; x.x + y.y &lt;&lt; &quot; &quot;; }, w, ww); // ok
+</pre><pre class="example">-| 15 13 12 14
+</pre></div>
+
+<p>but
+</p>
+<div class="example">
+<pre class="verbatim">struct U { int x; }
+U uu {11};
+for_each([](auto &amp;&amp; x, auto &amp;&amp; y) { cout &lt;&lt; x.x + y.y &lt;&lt; &quot; &quot;; }, w, uu); // error: can't find ra::start(U)
+</pre></div>
+
+<hr>
+<a name="New-array-operations"></a>
+<div class="header">
+<p>
+Up: <a href="#Extension" accesskey="u" rel="up">Extension</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="New-array-operations-1"></a>
+<h4 class="subsection">2.10.2 New array operations</h4>
+
+<p><code>ra::</code> provides array extensions for standard operations such as <code>+</code>, <code>*</code>, <code>cos</code> <a href="#x_002dscalar_002dops">and so on</a>. You can add array extensions for your own operations in the obvious way, with <a href="#x_002dmap"><code>map</code></a> (but note the namespace qualifiers):
+</p>
+<div class="example">
+<pre class="verbatim">return_type my_fun(...) { };
+...
+namespace ra {
+template &lt;class ... A&gt; inline auto
+my_fun(A &amp;&amp; ... a)
+{
+    return map(::my_fun, std::forward&lt;A&gt;(a) ...);
+}
+} // namespace ra
+</pre></div>
+
+<a name="index-Blitz_002b_002b-2"></a>
+<p>If you compare this with what Blitz++ had to do, modern C++ sure has made our lives easier.
+</p>
+<p>If <code>my_fun</code> is an overload set, you can use
+</p>
+<div class="example">
+<pre class="verbatim">namespace ra {
+template &lt;class ... A&gt; inline auto
+my_fun(A &amp;&amp; ... a)
+{
+    return map([](auto &amp;&amp; ... a) { return ::my_fun(a ...); }, std::forward&lt;A&gt;(a) ...);
+}
+} // namespace ra
+</pre></div>
+
+<hr>
+<a name="Functions"></a>
+<div class="header">
+<p>
+Previous: <a href="#Extension" accesskey="p" rel="prev">Extension</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="Functions-1"></a>
+<h3 class="section">2.11 Functions</h3>
+
+<p>You don&rsquo;t need to use <a href="#Array-operations"><code>map</code></a> every time you want to do something with arrays in <code>ra::</code>. A number of array functions are already defined.
+</p>
+<a name="x_002dscalar_002dops"></a><a name="Standard-scalar-operations"></a>
+<h4 class="subsection">2.11.1 Standard scalar operations</h4>
+
+<p><code>ra::</code> defines array extensions for <code>+</code>, <code>-</code> (both unary and binary), <code>*</code>, <code>/</code>, <code>!</code>, <code>&amp;&amp;</code>, <code>||</code><a name="DOCF2" href="#FOOT2"><sup>2</sup></a>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>, <code>pow</code>, <code>sqr</code>, <code>sqrm</code>, <code>abs</code>, <code>cos</code>, <code>sin</code>, <code>exp</code>, <code>expm1</code>, <code>sqrt</code>, <code>log</code>, <code>log1p</code>, <code>log10</code>, <code>isfinite</code>, <code>isnan</code>, <code>isinf</code>, <code>max</code>, <code>min</code>, <code>odd</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>atan2</code>, <code>cosh</code>, <code>sinh</code>, <code>tanh</code>. Extending other scalar operations is straightforward; see <a href="#New-array-operations">New array operations</a>. <code>ra::</code> also defines (and extends) the non-standard functions <a href="#x_002dconj"><code>conj</code></a>, <a href="#x_002drel_002derror"><code>rel_error</code></a>, and <a href="#x_002dxI"><code>xI</code></a>.
+</p>
+<a name="Conditional-operations"></a>
+<h4 class="subsection">2.11.2 Conditional operations</h4>
+
+<p><a href="#x_002dmap"><code>map</code></a> evaluates all of its arguments before passing them along to its operator. This isn&rsquo;t always what you want. The simplest example is <code>where(condition, iftrue, iffalse)</code>, which returns an expression that will evaluate <code>iftrue</code> when <code>condition</code> is true and <code>iffalse</code> otherwise.
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;double&gt; x ...
+ra::Owned&lt;double&gt; y = where(x&gt;0, expensive_expr_1(x), expensive_expr_2(x));
+</pre></div>
+
+<p>Here <code>expensive_expr_1</code> and <code>expensive_expr_2</code> are array expressions. So the computation of the other arm would be wasted if one where to do instead
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;double&gt; y = map([](auto &amp;&amp; w, auto &amp;&amp; t, auto &amp;&amp; f) -&gt; decltype(auto) { return w ? t : f; }
+                          x&gt;0, expensive_expr_1(x), expensive_function_2(x));
+</pre></div>
+
+<p>If the expressions have side effects, then <code>map</code> won&rsquo;t even give the right result.
+</p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;int, 1&gt; o = {};
+ra::Owned&lt;int, 1&gt; e = {};
+ra::Owned&lt;int, 1&gt; n = {1, 2, 7, 9, 12};
+ply(where(odd(n), map([&amp;o](auto &amp;&amp; x) { o.push_back(x); }, n), map([&amp;e](auto &amp;&amp; x) { e.push_back(x); }, n)));
+cout &lt;&lt; &quot;o: &quot; &lt;&lt; format_array(o, false) &lt;&lt; &quot;, e: &quot; &lt;&lt; format_array(e, false) &lt;&lt; endl;
+</pre><pre class="example">-| o: 1 7 9, e: 2 12
+</pre></div>
+
+<p>FIXME Very artificial example.
+FIXME Do we want to expose ply(); this is the only example in the manual that uses it.
+</p>
+<p>When the choice is between more than two expressions, there&rsquo;s <a href="#x_002dpick"><code>pick</code></a>, which operates similarly.
+</p>
+<a name="Special-operations"></a>
+<h4 class="subsection">2.11.3 Special operations</h4>
+
+<p>Some operations are essentially scalar operations, but require special syntax and would need a lambda wrapper to be used with <code>map</code>. <code>ra::</code> comes with a few of these already defined.
+</p>
+<p>FIXME
+</p>
+<a name="Elementwise-reductions"></a>
+<h4 class="subsection">2.11.4 Elementwise reductions</h4>
+
+<p><code>ra::</code> defines the following common reductions.
+</p>
+<p>FIXME
+</p>
+<p>Note that <code>max</code> and <code>min</code> are two-argument scalar operations with array extensions, while <code>amax</code> and <code>amin</code> are reductions.
+</p>
+<p>You can define similar reductions in the same way that <code>ra::</code> does it:
+</p>
+<p>FIXME
+</p>
+<p>Often enough you need to reduce over particular axes. This is possible by combining assignment operators with the <a href="#Rank-extension">rank extension</a> mechanism, or using the <a href="#The-rank-conjunction">rank conjunction</a>.
+</p>
+<p>FIXME example with assignment op
+</p>
+<p>A few common operations of this type are already packaged in <code>ra::</code>.
+</p>
+<a name="Special-reductions"></a>
+<h4 class="subsection">2.11.5 Special reductions</h4>
+
+<p><code>ra::</code> defines the following special reductions.
+</p>
+<p>FIXME
+</p>
+<a name="Shortcut-reductions"></a>
+<h4 class="subsection">2.11.6 Shortcut reductions</h4>
+
+<p>Some reductions do not need to traverse the whole array if a certain condition is encountered early. The most obvious ones are the reductions of <code>&amp;&amp;</code> and <code>||</code>, which <code>ra::</code> defines as <code>every</code> and <code>any</code>.
+</p>
+<p>FIXME
+</p>
+<p>These operations are defined on top of another function <code>early</code>.
+</p>
+<p>FIXME early
+</p>
+<p>The following is often useful.
+</p>
+<p>FIXME lexicographical compare etc.
+</p>
+<hr>
+<a name="Hazards"></a>
+<div class="header">
+<p>
+Next: <a href="#Internals" accesskey="n" rel="next">Internals</a>, Previous: <a href="#Usage" accesskey="p" rel="prev">Usage</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="Hazards-1"></a>
+<h2 class="chapter">3 Hazards</h2>
+
+<p><code>ra::</code> applies its principles systematically and that can result in some surprises.
+</p>
+<a name="Understand-rank-extension"></a>
+<h3 class="section">3.1 Understand rank extension</h3>
+
+<p>Assignment of high rank expressions onto low rank expressions may not do what you expect. This example matches <code>a</code> and 3 [both of shape ()] with a vector of shape (3). This is equivalent to <code>{a=3+4; a=3+5; a=3+6;}</code>. You may get a different result depending on the order of traversal.
+</p>
+<div class="example">
+<pre class="verbatim">int a = 0;
+ra::scalar(a) = 3 + ra::Small&lt;int, 3&gt; {4, 5, 6};
+</pre><pre class="example">  &rArr; a = 9
+</pre></div>
+
+<a name="Chained-assignment"></a>
+<h3 class="section">3.2 Chained assignment</h3>
+
+<p>FIXME
+When <code>a=b=c</code> works, it operates as <code>b=c; a=b;</code> and not as an array expression.
+</p>
+<a name="Unregistered-scalar-types"></a>
+<h3 class="section">3.3 Unregistered scalar types</h3>
+
+<p>FIXME
+<code>View&lt;T, N&gt; x; x = T()</code> fails if <code>T</code> isn&rsquo;t registered as <code>is_scalar</code>.
+</p>
+<a name="Assignment-to-views"></a>
+<h3 class="section">3.4 Assignment to views</h3>
+
+<p>FIXME
+With large containers (e.g. <code>Owned</code>), <code>operator=</code> replaces the lhs instead of writing over its contents. This behavior is inconsistent with <code>View::operator=</code> and is there only so that istream &gt;&gt; container may work; do not rely on it.
+</p>
+<a name="Array-iterators-and-temporaries"></a>
+<h3 class="section">3.5 Array iterators and temporaries</h3>
+
+<p>FIXME
+</p>
+<ol>
+<li> Item 0
+</li><li> Item 1
+</li><li> Item 2
+</li></ol>
 
 <hr>
 <a name="Internals"></a>
 <div class="header">
 <p>
-Previous: <a href="#Extension" accesskey="p" rel="prev">Extension</a>, Up: <a href="#Usage" accesskey="u" rel="up">Usage</a> &nbsp; </p>
+Next: <a href="#The-future" accesskey="n" rel="next">The future</a>, Previous: <a href="#Hazards" accesskey="p" rel="prev">Hazards</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Internals-1"></a>
-<h3 class="section">2.11 Internals</h3>
+<h2 class="chapter">4 Internals</h2>
 
+<table class="menu" border="0" cellspacing="0">
+<tr><td align="left" valign="top">&bull; <a href="#Type-hierarchy" accesskey="1">Type hierarchy</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">From Containers to FlatIterators.
+</td></tr>
+<tr><td align="left" valign="top">&bull; <a href="#Driving-expressions" accesskey="2">Driving expressions</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">The term in charge.
+</td></tr>
+<tr><td align="left" valign="top">&bull; <a href="#Loop-types" accesskey="3">Loop types</a>:</td><td>&nbsp;&nbsp;</td><td align="left" valign="top">Chosen for performance.
+</td></tr>
+</table>
+
+<hr>
+<a name="Type-hierarchy"></a>
+<div class="header">
+<p>
+Next: <a href="#Driving-expressions" accesskey="n" rel="next">Driving expressions</a>, Up: <a href="#Internals" accesskey="u" rel="up">Internals</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="Type-hierarchy-1"></a>
+<h3 class="section">4.1 Type hierarchy</h3>
+
+<hr>
+<a name="Driving-expressions"></a>
+<div class="header">
+<p>
+Next: <a href="#Loop-types" accesskey="n" rel="next">Loop types</a>, Previous: <a href="#Type-hierarchy" accesskey="p" rel="prev">Type hierarchy</a>, Up: <a href="#Internals" accesskey="u" rel="up">Internals</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="Driving-expressions-1"></a>
+<h3 class="section">4.2 Driving expressions</h3>
+
+<hr>
+<a name="Loop-types"></a>
+<div class="header">
+<p>
+Previous: <a href="#Driving-expressions" accesskey="p" rel="prev">Driving expressions</a>, Up: <a href="#Internals" accesskey="u" rel="up">Internals</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="Loop-types-1"></a>
+<h3 class="section">4.3 Loop types</h3>
+
+<hr>
+<a name="The-future"></a>
+<div class="header">
+<p>
+Next: <a href="#Reference" accesskey="n" rel="next">Reference</a>, Previous: <a href="#Internals" accesskey="p" rel="prev">Internals</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
+</div>
+<a name="The-future-1"></a>
+<h2 class="chapter">5 The future</h2>
+
+<p>Wishlist and acknowledged bugs.
+</p>
 <hr>
 <a name="Reference"></a>
 <div class="header">
 <p>
-Next: <a href="#Hazards" accesskey="n" rel="next">Hazards</a>, Previous: <a href="#Usage" accesskey="p" rel="prev">Usage</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; </p>
+Next: <a href="#Sources" accesskey="n" rel="next">Sources</a>, Previous: <a href="#The-future" accesskey="p" rel="prev">The future</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
 <a name="Reference-1"></a>
-<h2 class="chapter">3 Reference</h2>
+<h2 class="chapter">6 Reference</h2>
 
-<dl>
+<a name="x_002dmap"></a><dl>
 <dt><a name="index-map"></a>Function: <strong>map</strong> <em>op expr ...</em></dt>
-<dd><p>Create array expression that applies <var>op</var> to <var>expr</var> ...
+<dd><p>Create an array expression that applies <var>op</var> to <var>expr</var> ...
 </p></dd></dl>
 
 <p>For example:
@@ -869,11 +1322,11 @@ map([](auto &amp;&amp; i, auto &amp;&amp; j) -&gt; int &amp; { return x(i, j); }
 </pre><pre class="example">&rArr; x = {{0, 1, 0}, {1, 0, 1}, {0, 1, 0}}
 </pre></div>
 
-<p>Here the anonymous function can be replaced by simply <code>x</code>. Remember that unspecified return type defaults to (value) <code>auto</code>, so either a explicit type or <code>decltype(auto)</code> should be used to return a reference.
+<p>Here the anonymous function can be replaced by simply <code>x</code>. Remember that unspecified return type defaults to (value) <code>auto</code>, so either a explicit type or <code>decltype(auto)</code> should be used if you want to return a reference.
 </p>
 <dl>
 <dt><a name="index-for_005feach"></a>Function: <strong>for_each</strong> <em>op expr ...</em></dt>
-<dd><p>Create array expression that applies <var>op</var> to <var>expr</var> ..., and traverse it.
+<dd><p>Create an array expression that applies <var>op</var> to <var>expr</var> ..., and traverse it.
 </p></dd></dl>
 
 <p><var>op</var> should normally return <code>void</code>. For example:
@@ -885,20 +1338,20 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 
 <dl>
 <dt><a name="index-pack"></a>Function: <strong>pack</strong> <em>&lt;type&gt; expr ...</em></dt>
-<dd><p>Create array expression that brace-constructs <var>type</var> from <var>expr</var>.
+<dd><p>Create an array expression that brace-constructs <var>type</var> from <var>expr</var> ...
 </p></dd></dl>
 
 <dl>
 <dt><a name="index-cast"></a>Function: <strong>cast</strong> <em>&lt;type&gt; expr</em></dt>
-<dd><p>Create array expression that casts <var>expr</var> into <var>type</var>.
+<dd><p>Create an array expression that casts <var>expr</var> into <var>type</var>.
 </p></dd></dl>
 
-<dl>
+<a name="x_002dpick"></a><dl>
 <dt><a name="index-pick"></a>Function: <strong>pick</strong> <em>select_expr expr ...</em></dt>
-<dd><p>Create array expression that selects the first of <var>expr</var> ... if <var>select_expr</var> is 0, the second if <var>select_expr</var> is 1, and so on. The expressions that are not selected are not looked up.
+<dd><p>Create an array expression that selects the first of <var>expr</var> ... if <var>select_expr</var> is 0, the second if <var>select_expr</var> is 1, and so on. The expressions that are not selected are not looked up.
 </p></dd></dl>
 
-<p>This function cannot be defined using <var>map</var>, because <var>map</var> looks up each one of its argument expressions before calling <var>op</var>.
+<p>This function cannot be defined using <a href="#x_002dmap"><code>map</code></a>, because <code>map</code> looks up each one of its argument expressions before calling <var>op</var>.
 </p>
 <p>For example:
 </p><div class="example">
@@ -909,7 +1362,7 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 
 <dl>
 <dt><a name="index-where"></a>Function: <strong>where</strong> <em>pred_expr true_expr false_expr</em></dt>
-<dd><p>Create array expression that selects <var>true_expr</var> if <var>pred_expr</var> is <code>true</code>, and <var>false_expr</var> if <var>pred_expr</var> is <code>false</code>. The expression that is not selected is not looked up.
+<dd><p>Create an array expression that selects <var>true_expr</var> if <var>pred_expr</var> is <code>true</code>, and <var>false_expr</var> if <var>pred_expr</var> is <code>false</code>. The expression that is not selected is not looked up.
 </p></dd></dl>
 
 <p>For example:
@@ -942,6 +1395,19 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 
 <p>The last example is more or less how <code>A(i, j)</code> is actually implemented (see <a href="#The-rank-conjunction">The rank conjunction</a>).
 </p>
+<dl>
+<dt><a name="index-at"></a>Function: <strong>at</strong> <em>expr indices</em></dt>
+<dd><p>Look up <var>expr</var> at each element of <var>indices</var>, which shall be an multi-index into <var>expr</var>.
+</p></dd></dl>
+
+<p>This can be used for sparse subscripting. For example:
+</p><div class="example">
+<pre class="verbatim">    ra::Owned&lt;int, 2&gt; A({3, 2}, {100, 101, 110, 111, 120, 121});
+    ra::Owned&lt;ra::Small&lt;int, 2&gt;, 2&gt; i({2, 2}, {{0, 1}, {2, 0}, {1, 0}, {2, 1}});
+    ra::Owned&lt;int, 2&gt; B = at(A, i);
+</pre><pre class="example">  &rArr; B = {{101, 120}, {110, 121}}
+</pre></div>
+
 <a name="x_002dwrank"></a><dl>
 <dt><a name="index-wrank"></a>Function: <strong>wrank</strong> <em>&lt;input_rank ...&gt; op</em></dt>
 <dd><p>Wrap op using a rank conjunction (see <a href="#The-rank-conjunction">The rank conjunction</a>).
@@ -952,7 +1418,7 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 <pre class="verbatim"></pre><pre class="example">  &rArr; x = 0
 </pre></div>
 
-<dl>
+<a name="x_002dtranspose"></a><dl>
 <dt><a name="index-transpose"></a>Function: <strong>transpose</strong> <em>&lt;axes ...&gt; view</em></dt>
 <dd><p>Create a new view by transposing the axes of <var>view</var>.
 </p></dd></dl>
@@ -964,7 +1430,7 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 <dd><p>Equivalent to <code>transpose&lt;0, 0&gt;(view)</code>.
 </p></dd></dl>
 
-<dl>
+<a name="x_002dreverse"></a><dl>
 <dt><a name="index-reverse"></a>Function: <strong>reverse</strong> <em>view axis</em></dt>
 <dd><p>Create a new view by reversing axis <var>k</var> of <var>view</var>.
 </p></dd></dl>
@@ -978,7 +1444,7 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 <dd><p>Create a stencil on <var>view</var> with lower bounds <var>lo</var> and higher bounds <var>hi</var>.
 </p></dd></dl>
 
-<p><var>lo</var> and <var>hi</var> are rank-1 expressions indicating the extent of the stencil on each dimension. Scalars are rank extended, that is, <var>lo</var>=0 is equivalent to <var>lo</var>=(0, 0, ..., 0) with length equal to the rank <code>r</code> of <var>view</var>. The stencil view has twice as many axes as <var>view</var>. The first <code>r</code> dimensions are the same as those of <var>view</var> except that they have their sizes reduced by <var>lo</var>+<var>hi</var>. The last <code>r</code> dimensions correspond to the stencil around each element of <var>view</var>; the center element is at <code>s(i0, i1, ..., lo(0), lo(1), ...)</code>.
+<p><var>lo</var> and <var>hi</var> are expressions of rank 1 indicating the extent of the stencil on each dimension. Scalars are rank extended, that is, <var>lo</var>=0 is equivalent to <var>lo</var>=(0, 0, ..., 0) with length equal to the rank <code>r</code> of <var>view</var>. The stencil view has twice as many axes as <var>view</var>. The first <code>r</code> dimensions are the same as those of <var>view</var> except that they have their sizes reduced by <var>lo</var>+<var>hi</var>. The last <code>r</code> dimensions correspond to the stencil around each element of <var>view</var>; the center element is at <code>s(i0, i1, ..., lo(0), lo(1), ...)</code>.
 </p>
 <p>This operation does not work on arbitrary array expressions yet. TODO FILL
 </p>
@@ -997,56 +1463,277 @@ for_each([&amp;s](auto &amp;&amp; a) { s+=a; }, ra::Small&lt;double, 1&gt; {1., 
 <dd><p>TODO
 </p></dd></dl>
 
-<dl>
+<a name="x_002dstart"></a><dl>
+<dt><a name="index-start-1"></a>Function: <strong>start</strong> <em>foreign_object</em></dt>
+<dd><p>Create a array expression from <var>foreign_object</var>.
+</p></dd></dl>
+
+<p><var>foreign_object</var> can be of type <code>std::vector</code> or <code>std::array</code>, a built-in array (int[3], etc.) or an initializer list, or any object that <code>ra::</code> accepts as scalar (see <a href="#x_002dis_002dscalar"><code>here</code></a>). The resulting expresion has rank and size according to the original object. Compare this with <a href="#x_002dscalar"><code>scalar</code></a>, which will always produce an expression of rank 0.
+</p>
+<p>Generally one can mix these types with <code>ra::</code> expressions without needing <code>ra::start</code>, but sometimes this isn&rsquo;t possible, for example for operators that must be class members.
+</p>
+<div class="example">
+<pre class="verbatim">std::vector&lt;int&gt; x = {1, 2, 3};
+ra::Owned&lt;int, 1&gt; y = {10, 20, 30};
+cout &lt;&lt; (x+y) &lt;&lt; endl; // same as ra::start(x)+y
+// x += y; // error: no mach for operator+=
+ra::start(x) += y; // ok
+</pre><pre class="example">-| 3
+  11 22 33
+  &rArr; x = { 11, 22, 33 }
+</pre></div>
+
+<a name="x_002dptr"></a><dl>
 <dt><a name="index-ptr"></a>Function: <strong>ptr</strong> <em>pointer</em></dt>
-<dd><p>TODO
+<dd><p>Create vector expression from raw <var>pointer</var>.
 </p></dd></dl>
 
-<dl>
-<dt><a name="index-vector"></a>Function: <strong>vector</strong> <em>foreign_vector</em></dt>
-<dd><p>TODO
-</p></dd></dl>
+<p>The resulting expression has rank 1 and undefined size. To traverse it, it must be matched with other expressions whose size is defined. <code>ra::</code> cannot check accesses made through this object, so be careful. For instance:
+</p>
+<div class="example">
+<pre class="verbatim">int p[] = {1, 2, 3};
+ra::Owned&lt;int, 1&gt; v3 {1, 2, 3};
+ra::Owned&lt;int, 1&gt; v4 {1, 2, 3, 4};
+v3 += ra::ptr(p); // ok, shape (3): v3 = {2, 4, 6}
+v4 += ra::ptr(p); // error, shape (4): bad access to p[3]
+// cout &lt;&lt; (ra::ptr(p)+ra::TensorIndex&lt;0&gt;{}) &lt;&lt; endl; // ct error, expression has undefined shape
+</pre></div>
 
-<dl>
+<a name="x_002dscalar"></a><dl>
 <dt><a name="index-scalar"></a>Function: <strong>scalar</strong> <em>expr</em></dt>
-<dd><p>TODO
+<dd><p>Create scalar expression from <var>expr</var>.
 </p></dd></dl>
 
+<p>The primary use of this function is to bring a scalar object into the <code>ra::</code> namespace. A somewhat artificial example:
+</p>
+<div class="example">
+<pre class="verbatim">struct W { int x; }
+ra::Owned&lt;W, 1&gt; w { {1}, {2}, {3} };
+
+// error: no matching function for call to start(W)
+// for_each([](auto &amp;&amp; a, auto &amp;&amp; b) { cout &lt;&lt; (a.x + b.x) &lt;&lt; endl; }, w, W {7});
+
+// bring W into ra:: with ra::scalar
+for_each([](auto &amp;&amp; a, auto &amp;&amp; b) { cout &lt;&lt; (a.x + b.x) &lt;&lt; endl; }, w, ra::scalar(W {7}));
+</pre><pre class="example">-| 8
+   9
+   10
+</pre></div>
+
+<p>See also <a href="#x_002dscalar_002dchar_002dstar"><code>this example</code></a>.
+</p>
+<p>Since <code>scalar</code> produces an object with rank 0, it&rsquo;s also useful when dealing with nested arrays, even for objects that are already in <code>ra::</code>. Consider:
+</p><div class="example">
+<pre class="verbatim">using Vec2 = ra::Small&lt;double, 2&gt;;
+Vec2 x {-1, 1};
+ra::Owned&lt;Vec2, 1&gt; c { {1, 2}, {2, 3}, {3, 4} };
+// c += x // error: x has shape (2) and c has shape (3)
+c += ra::scalar(x); // ok: scalar(x) has shape () and matches c.
+</pre><pre class="example">  &rArr; c = { {0, 3}, {1, 4}, {2, 5} }
+</pre></div>
+<p>The result is {c(0)+x, c(1)+x, c(2)+x}. Compare this with
+</p><div class="example">
+<pre class="verbatim">c(ra::iota(2)) += x; // c(ra::iota(2)) with shape (2) matches x with shape (2)
+</pre><pre class="example">  &rArr; c = { {-1, 2}, {2, 5} }
+</pre></div>
+<p>where the result is {c(0)+x(0), c(1)+x(1)}.
+</p>
+<a name="x_002diter"></a><dl>
+<dt><a name="index-iter"></a>Function: <strong>iter</strong> <em>&lt;k&gt; (view)</em></dt>
+<dd><p>Create iterator over the <var>k</var>-cells of <var>view</var>. If <var>k</var> is negative, it is interpreted as the negative of the frame rank. In the current version, <var>view</var> must be a variable size <code>View</code>. (This is a defect.)
+</p></dd></dl>
+
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;int, 2&gt; c {{1, 3, 2}, {7, 1, 3}};
+cout &lt;&lt; &quot;max of each row: &quot; &lt;&lt; map([](auto &amp;&amp; a) { return amax(a); }, iter&lt;1&gt;(c)) &lt;&lt; endl;
+ra::Owned&lt;int, 1&gt; m({3}, 0);
+scalar(m) = max(scalar(m), iter&lt;1&gt;(c));
+cout &lt;&lt; &quot;max of each column: &quot; &lt;&lt; m &lt;&lt; endl;
+m = 0;
+for_each([&amp;m](auto &amp;&amp; a) { m = max(m, a); }, iter&lt;1&gt;(c));
+cout &lt;&lt; &quot;max of each column again: &quot; &lt;&lt; m &lt;&lt; endl;
+</pre><pre class="example">-| max of each row: 2
+   3 7
+   max of each column: 3
+   7 3 3
+   max of each column again: 3
+   7 3 3
+</pre></div>
+
+<p>In the following example, <code>iter</code> emulates <code>scalar</code>. Note that the shape () of <code>iter&lt;1&gt;(m)</code> matches the shape (3) of <code>iter&lt;1&gt;(c)</code>. Thus, each of the 1-cells of <code>c</code> matches against the single 1-cell of <code>m</code>.
+</p>
+<div class="example">
+<pre class="verbatim">m = 0;
+iter&lt;1&gt;(m) = max(iter&lt;1&gt;(m), iter&lt;1&gt;(c));
+cout &lt;&lt; &quot;max of each yet again: &quot; &lt;&lt; m &lt;&lt; endl;
+</pre><pre class="example">-| max of each column again: 3
+   7 3 3
+</pre></div>
+
+<p>The following example computes the trace of each of the items [(-1)-cells] of <code>c</code>. </p>
+<div class="example">
+<pre class="verbatim">ra::Owned&lt;int, 2&gt; c = ra::_0 - ra::_1 - 2*ra::_2;
+cout &lt;&lt; &quot;c: &quot; &lt;&lt; c &lt;&lt; endl;
+cout &lt;&lt; &quot;s: &quot; &lt;&lt; map([](auto &amp;&amp; a) { return sum(diag(a)); }, iter&lt;-1&gt;(c)) &lt;&lt; endl;
+</pre><pre class="example">-| c: 3 2 2
+   0 -2
+   -1 -3
+   1 -1
+   0 -2
+   2 0
+   1 -1
+   s: 3
+   -3 -1 -1
+</pre></div>
+
+<dl>
+<dt><a name="index-sum"></a>Function: <strong>sum</strong> <em>expr</em></dt>
+<dd><p>Return the sum (+) of the elements of <var>expr</var>, or 0 if expr is empty. This sum is performed in unspecified order.
+</p></dd></dl>
+
+<dl>
+<dt><a name="index-prod"></a>Function: <strong>prod</strong> <em>expr</em></dt>
+<dd><p>Return the product (*) of the elements of <var>expr</var>, or 1 if expr is empty. This product is performed in unspecified order.
+</p></dd></dl>
+
+<dl>
+<dt><a name="index-amax"></a>Function: <strong>amax</strong> <em>expr</em></dt>
+<dd><p>Return the maximum of the elements of <var>expr</var> is true, or <code>std::numeric_limits&lt;T&gt;::lowest()</code>, if expr is empty, where <code>T</code> is the value type of the elements of <var>expr</var>. FIXME should prolly be -inf for floating point.
+</p></dd></dl>
+
+<dl>
+<dt><a name="index-amin"></a>Function: <strong>amin</strong> <em>expr</em></dt>
+<dd><p>Return the minimum of the elements of <var>expr</var> is true, or <code>std::numeric_limits&lt;T&gt;::max()</code>, if expr is empty, where <code>T</code> is the value type of the elements of <var>expr</var>. FIXME should prolly be +inf for floating point.
+</p></dd></dl>
+
+<dl>
+<dt><a name="index-early"></a>Function: <strong>early</strong> <em>expr default</em></dt>
+<dd><p><var>expr</var> shall be an array expression that returns <code>std::tuple&lt;bool, T&gt;</code>. <var>expr</var> is traversed as by <code>for_each</code>; if the expression ever returns <code>true</code> in the first element of the tuple, traversal stops and the second element is returned. If this never happens, <var>default</var> is returned instead.
+</p></dd></dl>
+
+<p>The following definition of elementwise <code>lexicographical_compare</code> relies on <code>early</code>.
+</p>
+<div class="example">
+<pre class="verbatim">template &lt;class A, class B&gt;
+inline bool lexicographical_compare(A &amp;&amp; a, B &amp;&amp; b)
+{
+    return early(map([](auto &amp;&amp; a, auto &amp;&amp; b)
+                     { return a==b ? std::make_tuple(false, true) : std::make_tuple(true, a&lt;b); },
+                     a, b),
+                 false);
+}
+</pre></div>
+
+<dl>
+<dt><a name="index-any"></a>Function: <strong>any</strong> <em>expr</em></dt>
+<dd><p>Return <code>true</code> if any element of <var>expr</var> is true, <code>false</code> otherwise. The traversal of the array expression will stop as soon as possible, but the traversal order is not specified.
+</p></dd></dl>
+
+<dl>
+<dt><a name="index-every"></a>Function: <strong>every</strong> <em>expr</em></dt>
+<dd><p>Return <code>true</code> if every element of <var>expr</var> is true, <code>false</code> otherwise. The traversal of the array expression will stop as soon as possible, but the traversal order is not specified.
+</p></dd></dl>
+
+<a name="x_002dconj"></a><dl>
+<dt><a name="index-conj"></a>Function: <strong>conj</strong> <em>expr</em></dt>
+<dd><p>Compute the complex conjugate of <var>expr</var>.
+</p></dd></dl>
+
+<a name="x_002dxI"></a><dl>
+<dt><a name="index-xI"></a>Function: <strong>xI</strong> <em>expr</em></dt>
+<dd><p>Compute <code>(0+1j)</code> times <var>expr</var>.
+</p></dd></dl>
+
+<a name="x_002drel_002derror"></a><dl>
+<dt><a name="index-rel_005ferror"></a>Function: <strong>rel_error</strong> <em>a b</em></dt>
+<dd><p><var>a</var> and <var>b</var> are arbitrary array expressions. Compute the error of <var>a</var> relative to <var>b</var> as
+</p>
+<p><code>(a==0. &amp;&amp; b==0.) ? 0. : 2.*abs(a, b)/(abs(a)+abs(b))</code>
+</p>
+</dd></dl>
+
 <hr>
-<a name="Hazards"></a>
+<a name="Sources"></a>
 <div class="header">
 <p>
-Next: <a href="#The-future" accesskey="n" rel="next">The future</a>, Previous: <a href="#Reference" accesskey="p" rel="prev">Reference</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; </p>
+Previous: <a href="#Reference" accesskey="p" rel="prev">Reference</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; [<a href="#Sources" title="Index" rel="index">Index</a>]</p>
 </div>
-<a name="Hazards-1"></a>
-<h2 class="chapter">4 Hazards</h2>
+<a name="Sources-1"></a>
+<h2 class="chapter">7 Sources</h2>
 
-<p>ra-ra applies its principles systematically and that can result in
-surprises.
-</p>
-<p>behavior of operator= between views, construction of views.
-</p>
-<p>a = b = c doesn&rsquo;t work (expr = expr returns void).
-</p>
-<p>rank extension in assignment of low rank = high rank.
-</p>
-<ol>
-<li> Item 0
-</li><li> Item 1
-</li><li> Item 2
-</li></ol>
 
-<hr>
-<a name="The-future"></a>
-<div class="header">
-<p>
-Previous: <a href="#Hazards" accesskey="p" rel="prev">Hazards</a>, Up: <a href="#Top" accesskey="u" rel="up">Top</a> &nbsp; </p>
-</div>
-<a name="The-future-1"></a>
-<h2 class="chapter">5 The future</h2>
+<table><tr><th valign="top">Jump to: &nbsp; </th><td><a class="summary-letter" href="#Sources_cp_letter-A"><b>A</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-B"><b>B</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-C"><b>C</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-F"><b>F</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-J"><b>J</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-N"><b>N</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-O"><b>O</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-S"><b>S</b></a>
+ &nbsp; 
+</td></tr></table>
+<table class="index-cp" border="0">
+<tr><td></td><th align="left">Index Entry</th><td>&nbsp;</td><th align="left"> Section</th></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-A">A</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-APL">APL</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Why-C_002b_002b">Why C++</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-B">B</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-Blitz_002b_002b">Blitz++</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Overview">Overview</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-Blitz_002b_002b-1">Blitz++</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Other-libraries">Other libraries</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-Blitz_002b_002b-2">Blitz++</a>:</td><td>&nbsp;</td><td valign="top"><a href="#New-array-operations">New array operations</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-broadcasting_002c-singleton">broadcasting, singleton</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-extension">Rank extension</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-broadcasting_002c-singleton-1">broadcasting, singleton</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Slicing">Slicing</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-C">C</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-cell">cell</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-polymorphism">Rank polymorphism</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-F">F</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-foreign-type">foreign type</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Compatibility">Compatibility</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-frame">frame</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-polymorphism">Rank polymorphism</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-J">J</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-J">J</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Why-C_002b_002b">Why C++</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-N">N</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-Numpy">Numpy</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-extension">Rank extension</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-Numpy-1">Numpy</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-extension">Rank extension</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-O">O</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-order_002c-column_002dmajor">order, column-major</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Containers-and-views">Containers and views</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-order_002c-row_002dmajor">order, row-major</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-polymorphism">Rank polymorphism</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+<tr><th><a name="Sources_cp_letter-S">S</a></th><td></td><td></td></tr>
+<tr><td></td><td valign="top"><a href="#index-shape-agreement_002c-prefix">shape agreement, prefix</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-extension">Rank extension</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-shape-agreement_002c-suffix">shape agreement, suffix</a>:</td><td>&nbsp;</td><td valign="top"><a href="#Rank-extension">Rank extension</a></td></tr>
+<tr><td></td><td valign="top"><a href="#index-start"><code>start</code></a>:</td><td>&nbsp;</td><td valign="top"><a href="#Compatibility">Compatibility</a></td></tr>
+<tr><td colspan="4"> <hr></td></tr>
+</table>
+<table><tr><th valign="top">Jump to: &nbsp; </th><td><a class="summary-letter" href="#Sources_cp_letter-A"><b>A</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-B"><b>B</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-C"><b>C</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-F"><b>F</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-J"><b>J</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-N"><b>N</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-O"><b>O</b></a>
+ &nbsp; 
+<a class="summary-letter" href="#Sources_cp_letter-S"><b>S</b></a>
+ &nbsp; 
+</td></tr></table>
 
-<p>Wishlist and acknowledged bugs.
-</p>
 
 <div class="footnote">
 <hr>
@@ -1054,6 +1741,8 @@ Previous: <a href="#Hazards" accesskey="p" rel="prev">Hazards</a>, Up: <a href="
 
 <h3><a name="FOOT1" href="#DOCF1">(1)</a></h3>
 <p>You can still use pointer or <code>std::initializer_list</code> for shape by using the functions <code>ptr</code> or <code>vector</code>.</p>
+<h3><a name="FOOT2" href="#DOCF2">(2)</a></h3>
+<p><code>&amp;&amp;</code>, <code>||</code> do not short-circuit; this is a bug.</p>
 </div>
 <hr>
 

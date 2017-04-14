@@ -9,7 +9,7 @@ any later version published by the Free Software Foundation; with no
 Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. -->
 <!-- Created by GNU Texinfo 6.3, http://www.gnu.org/software/texinfo/ -->
 <head>
-<title>ra:: —An array library for C++1z</title>
+
 
 <meta name="description" content="ra:: —An array library for C++1z">
 <meta name="keywords" content="ra:: —An array library for C++1z">

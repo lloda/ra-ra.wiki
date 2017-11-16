@@ -1,1 +1,1 @@
-The TeXinfo source of the manual is maintained at `doc/ra-ra.texi`, and is online at [lloda.github.io/ra-ra](http://lloda.github.io/ra-ra).
+The TeXinfo source of the manual is maintained at `doc/ra-ra.texi`, and is online at [lloda.github.io/ra-ra](https://lloda.github.io/ra-ra).

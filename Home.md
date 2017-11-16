@@ -1,6 +1,5 @@
 <html lang="en">
 <head>
-<title>ra:: —An array library for C++1z</title>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="description" content="ra:: —An array library for C++1z">
 <meta name="generator" content="makeinfo 4.8">
